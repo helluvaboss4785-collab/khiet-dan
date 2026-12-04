@@ -658,8 +658,9 @@
           offset: [12, 0],
           className: 'leaflet-pin-tooltip'
         });
-        var popupHtml =
-          '<div class="map-popup">' +
+        var popupNode = document.createElement('div');
+        popupNode.className = 'map-popup';
+        popupNode.innerHTML =
           '<div class="map-popup-media">' +
           '<img src="' + h.image + '" alt="' + h.imageAlt + '">' +
           '<span class="map-popup-badge" style="background:' + h.color + '">' + h.shortName + '</span>' +
@@ -675,27 +676,27 @@
           '<a class="btn-mini" href="https://www.google.com/maps/dir/?api=1&destination=' + pt.lat + ',' + pt.lng + '" target="_blank" rel="noopener noreferrer">Chỉ đường</a>' +
           '</div>' +
           '</div>' +
-          '</div>' +
           '</div>';
 
-        marker.bindPopup(popupHtml, { maxWidth: 310, minWidth: 280 });
+        var dBtn = popupNode.querySelector('[data-popup-detail]');
+        var qBtn = popupNode.querySelector('[data-popup-qr]');
+        if (dBtn) {
+          dBtn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            self.onOpenDetail(h.id, pt.id);
+          });
+        }
+        if (qBtn) {
+          qBtn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            self.onOpenQR(h.id, pt.id);
+          });
+        }
+
+        marker.bindPopup(popupNode, { maxWidth: 310, minWidth: 280 });
         marker.on('popupopen', function () {
           self.selectedPointId = pt.id;
           self.renderSidebarList();
-          setTimeout(function () {
-            var dBtn = document.querySelector('[data-popup-detail="' + h.id + '"]');
-            var qBtn = document.querySelector('[data-popup-qr="' + h.id + '"]');
-            if (dBtn) {
-              dBtn.addEventListener('click', function () {
-                self.onOpenDetail(h.id, pt.id);
-              });
-            }
-            if (qBtn) {
-              qBtn.addEventListener('click', function () {
-                self.onOpenQR(h.id, pt.id);
-              });
-            }
-          }, 20);
         });
 
         self.leafletMarkers[pt.id] = marker;
