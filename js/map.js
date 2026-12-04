@@ -660,36 +660,25 @@
         });
         var popupHtml =
           '<div class="map-popup">' +
-          '<div class="map-popup-tag" style="color:' +
-          h.color +
-          '">' +
-          h.shortName +
+          '<div class="map-popup-media">' +
+          '<img src="' + h.image + '" alt="' + h.imageAlt + '">' +
+          '<span class="map-popup-badge" style="background:' + h.color + '">' + h.shortName + '</span>' +
           '</div>' +
-          '<h4>' +
-          pt.name +
-          '</h4>' +
-          '<p class="map-popup-loc">' +
-          pt.locality +
-          '</p>' +
-          '<p>' +
-          pt.summary +
-          '</p>' +
+          '<div class="map-popup-body">' +
+          '<h4>' + pt.name + '</h4>' +
+          '<p class="map-popup-loc">📍 ' + pt.locality + '</p>' +
+          '<p class="map-popup-desc">' + pt.summary + '</p>' +
           '<div class="map-popup-actions">' +
-          '<button type="button" class="btn-mini btn-mini-primary" data-popup-detail="' +
-          h.id +
-          '">Xem hồ sơ 7 trường</button>' +
-          '<button type="button" class="btn-mini" data-popup-qr="' +
-          h.id +
-          '">Mã QR</button>' +
-          '<a class="btn-mini" href="https://www.google.com/maps/dir/?api=1&destination=' +
-          pt.lat +
-          ',' +
-          pt.lng +
-          '" target="_blank" rel="noopener noreferrer">Chỉ đường</a>' +
+          '<button type="button" class="btn-mini btn-mini-primary map-popup-main-btn" data-popup-detail="' + h.id + '">Xem hồ sơ di sản số</button>' +
+          '<div class="map-popup-subactions">' +
+          '<button type="button" class="btn-mini" data-popup-qr="' + h.id + '">Mã QR</button>' +
+          '<a class="btn-mini" href="https://www.google.com/maps/dir/?api=1&destination=' + pt.lat + ',' + pt.lng + '" target="_blank" rel="noopener noreferrer">Chỉ đường</a>' +
+          '</div>' +
+          '</div>' +
           '</div>' +
           '</div>';
 
-        marker.bindPopup(popupHtml, { maxWidth: 300 });
+        marker.bindPopup(popupHtml, { maxWidth: 310, minWidth: 280 });
         marker.on('popupopen', function () {
           self.selectedPointId = pt.id;
           self.renderSidebarList();
