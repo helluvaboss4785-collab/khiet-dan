@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Minh họa nghệ thuật Võ cổ truyền Bình Định tại sân đình Tây Sơn">
+  <defs>
+    <linearGradient id="skyWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6ECD8"/>
+      <stop offset="65%" stop-color="#FAF6EF"/>
+      <stop offset="100%" stop-color="#EADBC2"/>
+    </linearGradient>
+    <radialGradient id="sunHalo" cx="50%" cy="42%" r="40%">
+      <stop offset="0%" stop-color="#B43B27" stop-opacity="0.92"/>
+      <stop offset="72%" stop-color="#B43B27" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#B43B27" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Nền giấy dó nắng ấm -->
+  <rect width="800" height="500" fill="url(#skyWarm)"/>
+
+  <!-- Dãy núi Tây Sơn mờ xa -->
+  <path d="M0,340 Q140,265 290,320 Q460,250 640,310 Q730,285 800,315 L800,400 L0,400 Z" fill="#DFD1BA"/>
+  <path d="M0,365 Q200,315 410,350 Q620,305 800,355 L800,420 L0,420 Z" fill="#CFC0A6"/>
+
+  <!-- Vòng mặt trời sơn mài đỏ -->
+  <circle cx="400" cy="215" r="138" fill="#B43B27" opacity="0.9"/>
+  <circle cx="400" cy="215" r="154" fill="none" stroke="#A67B2E" stroke-width="2" stroke-dasharray="6 6" opacity="0.65"/>
+
+  <!-- Mái đình cổ truyền bên trái và phải -->
+  <g fill="#5C4433">
+    <path d="M40,260 Q115,250 180,210 Q140,255 155,275 L40,275 Z"/>
+    <rect x="64" y="275" width="12" height="105"/>
+    <rect x="128" y="275" width="12" height="105"/>
+    <path d="M760,260 Q685,250 620,210 Q660,255 645,275 L760,275 Z"/>
+    <rect x="660" y="275" width="12" height="105"/>
+    <rect x="724" y="275" width="12" height="105"/>
+  </g>
+
+  <!-- Sân gạch Bát Tràng -->
+  <rect x="0" y="380" width="800" height="120" fill="#D5C2A5"/>
+  <line x1="0" y1="380" x2="800" y2="380" stroke="#8C6D46" stroke-width="3"/>
+  <g stroke="#B8A182" stroke-width="1.5" opacity="0.7">
+    <line x1="120" y1="380" x2="40" y2="500"/>
+    <line x1="260" y1="380" x2="220" y2="500"/>
+    <line x1="400" y1="380" x2="400" y2="500"/>
+    <line x1="540" y1="380" x2="580" y2="500"/>
+    <line x1="680" y1="380" x2="760" y2="500"/>
+    <line x1="0" y1="422" x2="800" y2="422"/>
+    <line x1="0" y1="464" x2="800" y2="464"/>
+  </g>
+
+  <!-- Trống trận Tây Sơn đặt bên sân -->
+  <g transform="translate(175,322)">
+    <ellipse cx="0" cy="24" rx="28" ry="18" fill="#5C261A" stroke="#A67B2E" stroke-width="2.5"/>
+    <ellipse cx="0" cy="24" rx="22" ry="14" fill="#E8D8BC"/>
+    <line x1="-22" y1="40" x2="-30" y2="62" stroke="#3D2B1F" stroke-width="4" stroke-linecap="round"/>
+    <line x1="22" y1="40" x2="30" y2="62" stroke="#3D2B1F" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bóng đổ trên sân -->
+  <ellipse cx="412" cy="402" rx="105" ry="16" fill="#9E896D" opacity="0.55"/>
+
+  <!-- Võ sinh trình diễn thế Trung Bình Tấn & Roi Thuận Truyền -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Cây roi gỗ dài (Roi Thuận Truyền) -->
+    <line x1="215" y1="305" x2="605" y2="145" stroke="#8C5828" stroke-width="9"/>
+    <line x1="215" y1="305" x2="605" y2="145" stroke="#D9A86C" stroke-width="2.5" opacity="0.7"/>
+
+    <!-- Chân tấn vững chãi (võ phục đen) -->
+    <path d="M372,285 L335,342 L322,396" fill="none" stroke="#1C1917" stroke-width="24"/>
+    <path d="M428,285 L475,338 L496,396" fill="none" stroke="#1C1917" stroke-width="24"/>
+    <!-- Giày vải / chân đất -->
+    <ellipse cx="318" cy="400" rx="18" ry="7" fill="#1C1917"/>
+    <ellipse cx="502" cy="400" rx="18" ry="7" fill="#1C1917"/>
+
+    <!-- Thân áo võ phục đen -->
+    <path d="M362,198 L442,194 L434,292 L366,292 Z" fill="#1C1917"/>
+    <!-- Cổ áo V và viền truyền thống -->
+    <path d="M385,196 L402,226 L419,196" fill="none" stroke="#FAF6EF" stroke-width="3"/>
+
+    <!-- Đai đỏ thắt ngang lưng bay nhẹ -->
+    <rect x="364" y="274" width="72" height="12" rx="3" fill="#B43B27"/>
+    <path d="M366,282 C345,302 338,318 328,334" fill="none" stroke="#B43B27" stroke-width="8"/>
+    <path d="M376,284 C362,308 358,324 352,340" fill="none" stroke="#B43B27" stroke-width="7"/>
+
+    <!-- Hai tay nắm chắc cây roi -->
+    <path d="M366,210 L330,256" fill="none" stroke="#1C1917" stroke-width="17"/>
+    <path d="M438,205 L478,198" fill="none" stroke="#1C1917" stroke-width="17"/>
+    <circle cx="326" cy="259" r="9" fill="#D9A782"/>
+    <circle cx="484" cy="195" r="9" fill="#D9A782"/>
+
+    <!-- Đầu & búi tóc võ sinh -->
+    <circle cx="402" cy="166" r="22" fill="#D9A782"/>
+    <path d="M380,162 C382,140 422,138 424,162 C416,152 388,152 380,162 Z" fill="#1C1917"/>
+    <circle cx="402" cy="139" r="9" fill="#1C1917"/>
+    <!-- Dải khăn đầu đỏ -->
+    <path d="M381,158 Q402,152 423,158" fill="none" stroke="#B43B27" stroke-width="4.5"/>
+  </g>
+
+  <!-- Vòng khí thế đường quyền -->
+  <path d="M510,126 Q595,112 645,168" fill="none" stroke="#FAF6EF" stroke-width="3" stroke-dasharray="10 8" opacity="0.85"/>
+  <path d="M235,342 Q180,318 190,262" fill="none" stroke="#FAF6EF" stroke-width="2.5" stroke-dasharray="8 8" opacity="0.75"/>
+</svg>

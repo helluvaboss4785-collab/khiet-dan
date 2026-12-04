@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="vi" data-type="software" data-radius="soft" data-ground="sage" data-buttons="pill" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gia Lai Đông: Bản đồ số Di sản Văn hóa Phi vật thể</title>
+  <meta name="description" content="Sản phẩm số dự án KHKT 2026–2027 (THPT Quốc học Quy Nhơn): bản đồ tương tác 10 điểm di sản, hồ sơ 7 trường, trải nghiệm Bài chòi, Nón ngựa Phú Gia, Lễ hội Cầu ngư, Tuồng và Võ cổ truyền.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gia Lai Đông: Bản đồ số Di sản Văn hóa Phi vật thể">
+  <meta property="og:description" content="Bản đồ tương tác 10 điểm ghim, hồ sơ 7 trường và 5 mô-đun trải nghiệm di sản phi vật thể Gia Lai Đông.">
+  <meta property="og:image" content="share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#faf6ef">
+  <meta name="site-kind" content="software">
+  <meta name="page-type" content="software">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/system.css">
+  <link rel="stylesheet" href="assets/ui/cards.css">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+  <link rel="stylesheet" href="assets/layout/layout.css">
+  <link rel="stylesheet" href="assets/icons/icon.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+  :root {
+    --p-bg: #faf6ef; --p-surface: #f2eae0; --p-ink: #1c1917; --p-muted: #57534e;
+    --p-accent: #b43b27; --p-accent-ink: #faf6ef; --p-action: #b43b27; --p-action-ink: #faf6ef;
+    --p-inv-bg: #1c1917; --p-inv-surface: #292623; --p-inv-ink: #faf6ef; --p-inv-muted: #9d9994;
+    --p-inv-accent: #faf6ef; --p-inv-accent-ink: #1c1917; --p-inv-action: #faf6ef; --p-inv-action-ink: #1c1917;
+    --font-display: "Lora", Georgia, serif;
+    --font-text: "Geist", system-ui, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    --display-weight: 600;
+    --display-tracking: -0.02em;
+    --display-tracking-xl: -0.03em;
+  }
+  </style>
+
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script src="assets/backgrounds/backgrounds.js"></script>
+  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+  <link rel="modulepreload" href="assets/moments/moments.js">
+  <link rel="modulepreload" href="assets/moments/lib.js">
+  <link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
+</head>
+<body>
+<!--
+  type: software
+  deal: palette brand (#faf6ef, #f2eae0, #1c1917, #b43b27 via start.mjs brand), type geist, hero triptych, nav nav-cards, footer footer-columns, close close-type, rhythm dark-band, buttons pill, mark initial, ground sage
+  moments: liquid-type (#cam-ket-di-san), marquee-row (#di-san)
+-->
+
+  <header class="nav">
+    <div class="wrap nav__bar">
+      <a class="skip-link" href="#top">Chuyển tới nội dung chính</a>
+      <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">G</span>Gia Lai Đông</a>
+
+      <nav class="nav__links" aria-label="Điều hướng chính">
+        <div class="nav__item">
+          <a class="nav__link" href="#di-san">Di sản <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="nav__menu">
+            <div class="wrap grid">
+              <a class="menu-card span-4" href="#di-san">
+                <div class="panel"><img class="frame__img" src="assets/images/non-ngua-phu-gia.jpg" alt="Nghệ nhân chằm nón ngựa Phú Gia"></div>
+                <span class="t-card">Nón ngựa Phú Gia</span>
+                <span class="t-small muted">Quy trình 10 công đoạn thủ công</span>
+              </a>
+              <a class="menu-card span-4" href="#di-san">
+                <div class="panel"><img class="frame__img" src="assets/images/bai-choi-hoi.jpg" alt="Không gian hội đánh Bài chòi dân gian"></div>
+                <span class="t-card">Nghệ thuật Bài chòi</span>
+                <span class="t-small muted">Di sản UNESCO &amp; trò chơi hô thai</span>
+              </a>
+              <a class="menu-card span-4" href="#di-san">
+                <div class="panel"><img class="frame__img" src="assets/images/cau-ngu-ruoc-le.jpg" alt="Nghi thức rước lễ trong Lễ hội Cầu ngư"></div>
+                <span class="t-card">Lễ hội Cầu ngư</span>
+                <span class="t-small muted">Tín ngưỡng vạn chài vùng biển</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="nav__item"><a class="nav__link" href="#ban-do-so">Bản đồ</a></div>
+        <div class="nav__item"><a class="nav__link" href="#trai-nghiem">Trải nghiệm</a></div>
+        <div class="nav__item"><a class="nav__link" href="#ma-qr">Mã QR</a></div>
+        <div class="nav__item"><a class="nav__link" href="#giao-duc-du-lich">Giáo dục</a></div>
+        <div class="nav__item"><a class="nav__link" href="#minh-bach-khao-sat">Khảo sát</a></div>
+      </nav>
+
+      <div class="nav__actions">
+        <a class="btn btn--primary" href="#ban-do-so">Khám phá bản đồ số</a>
+      </div>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Mở menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO EDITORIAL SHOWCASE -->
+    <section class="hero hero--editorial" data-enter aria-labelledby="hero-h">
+      <div class="wrap">
+        <div class="hero-editorial-grid">
+          <div class="hero-editorial-copy">
+            <div class="hero-badge-row">
+              <span class="hero-kicker">Dự án KHKT 2026–2027 • THPT Quốc học Quy Nhơn</span>
+            </div>
+            <h1 id="hero-h">Bản đồ số Di sản Văn hóa Phi vật thể Gia Lai Đông</h1>
+            <p class="hero__lead">
+              Kết nối không gian địa lý với hồ sơ tư liệu 7 trường, trải nghiệm tương tác đặc thù và mã QR phục vụ bảo tồn văn hóa, giáo dục địa phương và du lịch bền vững.
+            </p>
+
+            <div class="hero-actions-row">
+              <a class="btn btn--primary" href="#ban-do-so">Khám phá bản đồ số</a>
+              <a class="btn btn--secondary" href="#trai-nghiem">Trải nghiệm Bài chòi &amp; Tư liệu</a>
+            </div>
+
+            <div class="hero-facts-grid">
+              <div class="hero-fact-card">
+                <strong>5 Di sản</strong>
+                <span>4 nhóm thí điểm &amp; 5 loại hình</span>
+              </div>
+              <div class="hero-fact-card">
+                <strong>10 Điểm ghim</strong>
+                <span>Tọa độ công khai đã đối chiếu</span>
+              </div>
+              <div class="hero-fact-card">
+                <strong>7 Trường</strong>
+                <span>Khung chuẩn hóa &amp; kiểm chứng</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-showcase" aria-label="Hình ảnh tư liệu Lễ hội Cầu ngư, Nón ngựa Phú Gia và hồ sơ 7 trường">
+            <div class="hero-showcase-main">
+              <img src="assets/images/cau-ngu-doan-thuyen.jpg" alt="Đoàn thuyền rợp cờ trong Lễ hội Cầu ngư tại vùng biển Gia Lai Đông">
+            </div>
+            <div class="hero-showcase-inset">
+              <img src="assets/images/non-ngua-phu-gia.jpg" alt="Nghệ nhân chằm nón ngựa Phú Gia">
+            </div>
+            <div class="hero-showcase-card">
+              <span class="hero-card-tag">Hồ sơ chuẩn hóa 7 trường</span>
+              <strong>Nghệ thuật Bài chòi • UNESCO</strong>
+              <small>Hô thai tương tác, podcast &amp; 10 điểm ghim thực địa</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BẢN ĐỒ SỐ TƯƠNG TÁC -->
+    <section class="section" id="ban-do-so" style="--h: 1; --hm: 2" aria-labelledby="map-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="map-h">Bản đồ số tương tác 10 điểm di sản. <span class="muted">Hỗ trợ địa lý trực tuyến và đồ họa ngoại tuyến.</span></h2>
+          <p class="lead">Lọc theo nhóm di sản, cấp ghi danh hoặc trạng thái xác minh; chọn điểm ghim để mở hồ sơ 7 trường hoặc tạo mã QR.</p>
+        </div>
+
+        <div class="map-toolbar">
+          <div class="field-group">
+            <label for="map-filter-heritage">Nhóm di sản</label>
+            <select id="map-filter-heritage">
+              <option value="all">Tất cả 5 di sản</option>
+              <option value="non-ngua-phu-gia">Nón ngựa Phú Gia</option>
+              <option value="bai-choi">Nghệ thuật Bài chòi</option>
+              <option value="le-hoi-cau-ngu">Lễ hội Cầu ngư</option>
+              <option value="tuong-binh-dinh">Tuồng Bình Định</option>
+              <option value="vo-co-truyen">Võ cổ truyền Bình Định</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="map-filter-level">Cấp ghi danh</label>
+            <select id="map-filter-level">
+              <option value="all">Mọi cấp ghi danh</option>
+              <option value="unesco">UNESCO (Nhân loại)</option>
+              <option value="quoc-gia">Di sản Quốc gia</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="map-filter-status">Trạng thái kiểm chứng</label>
+            <select id="map-filter-status">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="verified">Đã xác minh nguồn</option>
+              <option value="in-progress">Đang hoàn thiện thực địa</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="map-search">Tìm địa điểm</label>
+            <input type="search" id="map-search" placeholder="Phú Gia, Tam Quan, Quy Nhơn...">
+          </div>
+
+          <button type="button" class="btn btn--secondary" id="map-reset-btn">Đặt lại bộ lọc</button>
+        </div>
+
+        <div class="map-subbar">
+          <div class="map-legend" id="map-legend" aria-label="Bảng chú giải màu sắc di sản"></div>
+          <div class="map-subbar-actions">
+            <span class="map-mode-badge" id="map-mode-badge">Bản đồ địa lý</span>
+            <div class="mode-switch" role="tablist" aria-label="Chuyển đổi chế độ bản đồ">
+              <button type="button" class="mode-btn" id="btn-mode-leaflet" role="tab">Bản đồ địa lý (Leaflet)</button>
+              <button type="button" class="mode-btn" id="btn-mode-svg" role="tab">Bản đồ đồ họa (Offline)</button>
+            </div>
+            <button type="button" class="btn-mini btn-mini-primary" id="btn-add-point">+ Thêm điểm</button>
+            <button type="button" class="btn-mini" id="btn-data-mymaps">Dữ liệu CSV</button>
+            <button type="button" class="btn btn--secondary" id="btn-map-fullscreen" aria-expanded="false">Mở toàn bản đồ</button>
+          </div>
+        </div>
+
+        <div class="map-notice" id="map-notice" hidden></div>
+        <div class="map-route-banner" id="map-route-banner" hidden>
+          <span id="map-route-title"></span>
+          <button type="button" class="btn-mini" id="map-clear-route">Tắt tuyến hành trình</button>
+        </div>
+
+        <div class="weather-bar" id="map-weather-bar" aria-live="polite"></div>
+
+        <div class="map-workspace" id="map-workspace">
+          <div class="map-stage">
+            <button type="button" class="btn btn--secondary map-exit-fs-btn" id="btn-map-exit-fullscreen" hidden>Thu gọn bản đồ</button>
+            <div class="basemap-switcher" id="basemap-switcher" role="group" aria-label="Chọn lớp nền bản đồ" hidden>
+              <button type="button" class="basemap-btn is-active" data-basemap="street">Hành chính</button>
+              <button type="button" class="basemap-btn" data-basemap="satellite">Vệ tinh</button>
+              <button type="button" class="basemap-btn" data-basemap="topo">Địa hình</button>
+            </div>
+            <div id="leaflet-map" hidden></div>
+            <div class="svg-map-wrap" id="svg-map-wrap">
+              <div class="svg-map-canvas" id="svg-map-canvas"></div>
+              <div class="svg-selected-card" id="svg-selected-card"></div>
+            </div>
+          </div>
+
+          <aside class="map-sidebar" aria-label="Danh sách điểm di sản đã lọc">
+            <div class="map-sidebar-head">
+              <strong>Điểm di sản trên bản đồ</strong>
+              <div class="map-sidebar-meta">
+                <span id="map-point-count">10 / 10 điểm</span>
+                <button type="button" class="btn-mini" id="btn-fit-markers" title="Thu phóng vừa toàn bộ điểm đang hiển thị">Toàn vùng</button>
+              </div>
+            </div>
+            <div class="map-point-list" id="map-point-list"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THƯ VIỆN 5 NHÓM DI SẢN -->
+    <section class="section section--surface" id="di-san" style="--h: 2; --hm: 2" aria-labelledby="heritage-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="heritage-h">5 Nhóm Di sản Văn hóa Phi vật thể. <span class="muted">Chuẩn hóa đồng bộ theo hồ sơ 7 trường.</span></h2>
+          <p class="lead">Mỗi di sản gồm thông tin nhận diện, không gian thực hành, giá trị, chủ thể, bộ sản phẩm số, nguồn tham khảo và trạng thái kiểm chứng.</p>
+        </div>
+
+        <div class="heritage-grid" id="heritage-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. KHÔNG GIAN TRẢI NGHIỆM SẢN PHẨM SỐ ĐẶC THÙ (DEALT DARK-BAND) -->
+    <section class="section ground-inverse" id="trai-nghiem" style="--h: 1; --hm: 2" aria-labelledby="exp-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="exp-h">Không gian Trải nghiệm Di sản Số. <span class="muted">5 mô-đun thiết kế riêng theo loại hình.</span></h2>
+          <p class="lead">Quy trình 10 công đoạn nón ngựa, trò chơi hô thai Bài chòi, câu chuyện số Lễ hội Cầu ngư, mặt nạ Tuồng ước lệ và thư viện Võ cổ truyền.</p>
+        </div>
+
+        <div class="exp-tabs" role="tablist" aria-label="Chọn mô-đun trải nghiệm di sản">
+          <button type="button" class="exp-tab is-active" data-exp-tab="non-ngua" role="tab" aria-selected="true">1. Nón ngựa Phú Gia</button>
+          <button type="button" class="exp-tab" data-exp-tab="bai-choi" role="tab" aria-selected="false">2. Nghệ thuật Bài chòi</button>
+          <button type="button" class="exp-tab" data-exp-tab="cau-ngu" role="tab" aria-selected="false">3. Lễ hội Cầu ngư</button>
+          <button type="button" class="exp-tab" data-exp-tab="tuong" role="tab" aria-selected="false">4. Tuồng Bình Định</button>
+          <button type="button" class="exp-tab" data-exp-tab="vo-co-truyen" role="tab" aria-selected="false">5. Võ cổ truyền</button>
+        </div>
+
+        <div class="exp-stage" id="exp-stage"></div>
+      </div>
+    </section>
+
+    <!-- 5. TRUNG TÂM MÃ QR -->
+    <section class="section" id="ma-qr" style="--h: 1" aria-labelledby="qr-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="qr-h">Trung tâm Tạo và In Mã QR Di sản. <span class="muted">Sinh mã thuần JavaScript ngay khi ngoại tuyến.</span></h2>
+          <p class="lead">Quét mã để mở trực tiếp hồ sơ 7 trường hoặc vị trí điểm ghim tương ứng tại điểm trưng bày và thực địa.</p>
+        </div>
+
+        <div class="qr-hub">
+          <div class="qr-controls">
+            <div class="field-group">
+              <label for="qr-target-select">Chọn di sản hoặc điểm ghim trên bản đồ</label>
+              <select id="qr-target-select"></select>
+            </div>
+            <div class="field-group">
+              <label for="qr-base-url">Địa chỉ tên miền triển khai</label>
+              <input type="url" id="qr-base-url" placeholder="https://...">
+            </div>
+            <div class="qr-actions">
+              <button type="button" class="btn btn--primary" id="qr-download-btn">Tải ảnh mã QR</button>
+              <button type="button" class="btn btn--secondary" id="qr-print-btn">In bộ 5 thẻ QR</button>
+            </div>
+          </div>
+
+          <div class="qr-preview-box">
+            <canvas id="qr-canvas" width="220" height="220" aria-label="Mã QR xem trước"></canvas>
+            <strong id="qr-preview-title">Nghề chằm nón ngựa Phú Gia</strong>
+            <div class="qr-url-preview" id="qr-preview-url"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GIÁO DỤC DI SẢN & DU LỊCH -->
+    <section class="section section--surface" id="giao-duc-du-lich" aria-labelledby="edu-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="edu-h">Hành trình Du lịch và Trắc nghiệm Di sản. <span class="muted">3 tuyến kết nối và 10 câu hỏi ôn tập.</span></h2>
+          <p class="lead">Theo dõi thời tiết từng khu vực, kích hoạt tuyến hành trình trực tiếp trên bản đồ số và ôn tập kiến thức địa phương.</p>
+        </div>
+
+        <div class="edu-grid">
+          <div>
+            <h3>3 Hành trình kết nối trên Bản đồ số</h3>
+            <div class="tourism-weather-wrap" id="tourism-weather-grid" aria-live="polite"></div>
+            <div class="route-list" id="tourism-routes"></div>
+          </div>
+
+          <div>
+            <h3>Trắc nghiệm Giáo dục Di sản (10 câu)</h3>
+            <div class="quiz-card" id="quiz-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. DEALT MOMENT: LIQUID-TYPE STATEMENT & ETHICS -->
+    <section class="section" id="cam-ket-di-san" style="--h: 1; --hm: 1" aria-labelledby="moment-h">
+      <div class="wrap statement-wrap">
+        <div data-moment="liquid-type" class="section-head" style="max-width:none">
+          <h2 id="moment-h" class="mo-lt__type">Di sản sống cùng cộng đồng</h2>
+          <p class="lead statement-lead">Dự án KHKT năm học 2026–2027 tại Trường THPT Quốc học Quy Nhơn số hóa tư liệu thực địa theo chuẩn liêm chính khoa học.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#minh-bach-khao-sat">Xem bảng chuẩn hóa nguồn</a>
+            <a class="btn btn--secondary" href="#phieu-khao-sat">Gửi phiếu đánh giá</a>
+          </div>
+        </div>
+
+        <div class="ethics-box">
+          <h3>Cam kết Đạo đức Nghiên cứu (Phụ lục V)</h3>
+          <ul class="ethics-list">
+            <li>Không tự đặt tọa độ, số lượng di sản, kết quả khảo sát hoặc tỷ lệ hài lòng.</li>
+            <li>Chỉ đưa lên bản đồ các địa điểm văn hóa đã kiểm chứng và phù hợp để công khai.</li>
+            <li>Tôn trọng quyền riêng tư, bản quyền hình ảnh và sự đồng thuận của nghệ nhân, ban vạn chài.</li>
+            <li>Phân biệt rõ nhóm đã xác minh nguồn chính thống và nhóm đang hoàn thiện thực địa (Tuồng, Võ cổ truyền).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. BẢNG CHUẨN HÓA NGUỒN TƯ LIỆU -->
+    <section class="section section--surface" id="minh-bach-khao-sat" style="--h: 1; --hm: 2" aria-labelledby="ethics-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="ethics-h">Bảng Chuẩn hóa Nguồn Tư liệu. <span class="muted">Phân tách rõ nguồn xác minh và thực địa.</span></h2>
+          <p class="lead">Mọi tư liệu văn hóa trên hệ thống đều ghi rõ cơ quan ban hành, địa bàn thực hành và mức độ kiểm chứng.</p>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Di sản &amp; Ghi danh</th>
+                <th>Địa bàn thực hành</th>
+                <th>Bộ sản phẩm số ưu tiên</th>
+                <th>Nguồn tham khảo chính thống</th>
+                <th>Trạng thái kiểm chứng</th>
+              </tr>
+            </thead>
+            <tbody id="transparency-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PHIẾU ĐÁNH GIÁ SẢN PHẨM -->
+    <section class="section" id="phieu-khao-sat" style="--h: 1; --hm: 1" aria-labelledby="survey-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="survey-h">Phiếu Đánh giá Sản phẩm. <span class="muted">Ghi nhận phản hồi cộng đồng theo 6 tiêu chí.</span></h2>
+        </div>
+
+        <div class="survey-box">
+          <form id="survey-form">
+            <div class="survey-criteria-grid">
+              <div class="field-group">
+                <label for="sv-role">Đối tượng trải nghiệm</label>
+                <select id="sv-role" required>
+                  <option value="Học sinh">Học sinh</option>
+                  <option value="Giáo viên">Giáo viên</option>
+                  <option value="Người dân / Nghệ nhân">Người dân / Nghệ nhân</option>
+                  <option value="Du khách">Du khách</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="sv-accuracy">1. Độ chính xác (1–5)</label>
+                <select id="sv-accuracy">
+                  <option value="5">5 — Rất chính xác, rõ nguồn</option>
+                  <option value="4">4 — Chính xác</option>
+                  <option value="3">3 — Khá</option>
+                  <option value="2">2 — Cần bổ sung</option>
+                  <option value="1">1 — Chưa đạt</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="sv-access">2. Truy cập đa thiết bị (1–5)</label>
+                <select id="sv-access">
+                  <option value="5">5 — Rất thuận tiện</option>
+                  <option value="4">4 — Thuận tiện</option>
+                  <option value="3">3 — Bình thường</option>
+                  <option value="2">2 — Còn vướng</option>
+                  <option value="1">1 — Khó truy cập</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="sv-usability">3. Tính dễ sử dụng (1–5)</label>
+                <select id="sv-usability">
+                  <option value="5">5 — Rất dễ thao tác</option>
+                  <option value="4">4 — Dễ sử dụng</option>
+                  <option value="3">3 — Bình thường</option>
+                  <option value="2">2 — Hơi khó</option>
+                  <option value="1">1 — Khó dùng</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="sv-completeness">4. Độ đầy đủ hồ sơ (1–5)</label>
+                <select id="sv-completeness">
+                  <option value="5">5 — Rất đầy đủ</option>
+                  <option value="4">4 — Đầy đủ</option>
+                  <option value="3">3 — Tạm đủ</option>
+                  <option value="2">2 — Thiếu tư liệu</option>
+                  <option value="1">1 — Rất thiếu</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="sv-learning">5. Hỗ trợ học tập &amp; du lịch (1–5)</label>
+                <select id="sv-learning">
+                  <option value="5">5 — Rất hữu ích</option>
+                  <option value="4">4 — Hữu ích</option>
+                  <option value="3">3 — Bình thường</option>
+                  <option value="2">2 — Ít hữu ích</option>
+                  <option value="1">1 — Không hữu ích</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="sv-comment">6. Góp ý của cộng đồng</label>
+              <textarea id="sv-comment" rows="2" placeholder="Nhận xét về giao diện, tư liệu hoặc đề xuất bổ sung..."></textarea>
+            </div>
+
+            <div class="qr-actions">
+              <button type="submit" class="btn btn--primary">Gửi phiếu đánh giá</button>
+              <button type="button" class="btn btn--secondary" id="survey-export-btn" disabled>Xuất CSV minh chứng</button>
+              <button type="button" class="btn-mini" id="survey-clear-btn">Xóa dữ liệu thử</button>
+            </div>
+            <p id="survey-feedback-msg" class="source-note-small" hidden></p>
+          </form>
+
+          <div class="survey-stats" id="survey-stats-box"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL HỒ SƠ 7 TRƯỜNG -->
+  <div class="modal-backdrop" id="heritage-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <span class="t-label muted">Hồ sơ chuẩn hóa 7 trường</span>
+          <h2 id="modal-title">Tên di sản</h2>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Đóng hồ sơ">Đóng</button>
+      </div>
+      <div id="modal-dossier-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL THÊM ĐIỂM DI SẢN MỚI -->
+  <div class="modal-backdrop" id="add-point-modal" role="dialog" aria-modal="true" aria-labelledby="add-point-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <span class="t-label muted">Cập nhật thực địa</span>
+          <h2 id="add-point-title">Thêm điểm di sản lên bản đồ số</h2>
+        </div>
+        <button type="button" class="modal-close" id="add-point-close-btn" aria-label="Đóng hộp thoại">Đóng</button>
+      </div>
+      <form id="add-point-form" class="add-point-form">
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="ap-name">Tên điểm di sản *</label>
+            <input type="text" id="ap-name" required placeholder="VD: Lò gốm Vân Sơn">
+          </div>
+          <div class="field-group">
+            <label for="ap-heritage">Nhóm di sản *</label>
+            <select id="ap-heritage" required>
+              <option value="non-ngua-phu-gia">Nón ngựa Phú Gia</option>
+              <option value="bai-choi">Nghệ thuật Bài chòi</option>
+              <option value="le-hoi-cau-ngu">Lễ hội Cầu ngư</option>
+              <option value="tuong-binh-dinh">Tuồng Bình Định</option>
+              <option value="vo-co-truyen">Võ cổ truyền Bình Định</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="ap-locality">Địa bàn (Xã/Phường, khu vực) *</label>
+          <input type="text" id="ap-locality" required placeholder="VD: Phường Nhơn Hậu, An Nhơn">
+        </div>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="ap-lat">Vĩ độ (Latitude) *</label>
+            <input type="number" step="any" id="ap-lat" required placeholder="13.9021">
+          </div>
+          <div class="field-group">
+            <label for="ap-lng">Kinh độ (Longitude) *</label>
+            <input type="number" step="any" id="ap-lng" required placeholder="109.0915">
+          </div>
+        </div>
+        <p class="source-note-small">Mẹo: Nhấp chuột phải vào bất kỳ vị trí nào trên Bản đồ địa lý (Leaflet) để lấy nhanh tọa độ thực địa.</p>
+        <div class="field-group">
+          <label for="ap-summary">Mô tả tóm tắt &amp; nguồn xác minh *</label>
+          <textarea id="ap-summary" rows="3" required placeholder="Mô tả không gian thực hành, giá trị tiêu biểu và nguồn xác minh..."></textarea>
+        </div>
+        <div class="qr-actions">
+          <button type="submit" class="btn btn--primary">Lưu lên bản đồ</button>
+          <button type="button" class="btn btn--secondary" id="add-point-cancel-btn">Hủy</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL BẢNG DỮ LIỆU & XUẤT CSV GOOGLE MY MAPS -->
+  <div class="modal-backdrop" id="data-mymaps-modal" role="dialog" aria-modal="true" aria-labelledby="data-mymaps-title" hidden>
+    <div class="modal-panel modal-panel--wide">
+      <div class="modal-head">
+        <div>
+          <span class="t-label muted">Tương thích Google My Maps</span>
+          <h2 id="data-mymaps-title">Bảng dữ liệu điểm di sản &amp; Xuất CSV</h2>
+        </div>
+        <button type="button" class="modal-close" id="data-mymaps-close-btn" aria-label="Đóng bảng dữ liệu">Đóng</button>
+      </div>
+      <div class="data-mymaps-body">
+        <div class="ethics-box" style="margin-bottom:16px">
+          <p class="source-note-small" style="margin:0">
+            <strong>Hướng dẫn đưa lên Google My Maps:</strong> Tải xuống tệp CSV (mã hóa UTF-8 BOM) bên dưới &rarr; Mở Google My Maps &rarr; Tạo bản đồ mới &rarr; Chọn <strong>Import (Nhập)</strong> &rarr; Chọn cột <code>ViDo</code> và <code>KinhDo</code> để định vị.
+          </p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Tên điểm di sản</th>
+                <th>Nhóm di sản</th>
+                <th>Địa bàn</th>
+                <th>Tọa độ (Lat, Lng)</th>
+              </tr>
+            </thead>
+            <tbody id="mymaps-preview-tbody"></tbody>
+          </table>
+        </div>
+        <div class="qr-actions" style="margin-top:16px;justify-content:space-between">
+          <button type="button" class="btn-mini" id="btn-reset-custom-points">Khôi phục dữ liệu gốc</button>
+          <button type="button" class="btn btn--primary" id="btn-export-mymaps-csv">Tải xuống file CSV (Google My Maps)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THÔNG BÁO TOAST -->
+  <div class="toast-box" id="toast-box" role="status" aria-live="polite" hidden>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- KHUNG IN MÃ QR -->
+  <div class="print-sheet" id="print-sheet" aria-hidden="true"></div>
+
+  <footer class="footer closing" id="contact" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="closing__cta close--type">
+        <div class="section-head">
+          <h2 id="close-h">Khám phá bản đồ số Gia Lai Đông</h2>
+          <p>Tra cứu 10 điểm di sản, trải nghiệm 5 mô-đun tương tác và tải mã QR cho hoạt động giáo dục địa phương.</p>
+        </div>
+        <a class="btn btn--primary btn--xl btn--wide" href="#ban-do-so">Khám phá bản đồ số<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+
+      <div class="closing__links">
+        <div class="grid">
+          <div class="span-4 stack-4">
+            <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">G</span>Gia Lai Đông</a>
+            <p class="footer__lede">Dự án KHKT 2026–2027 • Trường THPT Quốc học Quy Nhơn — Sở GD&amp;ĐT Tỉnh Gia Lai. Nhóm: Nguyễn Linh Chi (11A7) &amp; Dương Hoàng Khiết Đan (10A4). Hướng dẫn: Cô Trần Thị Ái Nhi &amp; TS. Trần Thị Tú Nhi.</p>
+          </div>
+
+          <div class="span-2 footer__col">
+            <h3>Hệ thống</h3>
+            <ul>
+              <li><a href="#ban-do-so">Bản đồ số</a></li>
+              <li><a href="#di-san">5 Nhóm di sản</a></li>
+              <li><a href="#trai-nghiem">Trải nghiệm số</a></li>
+              <li><a href="#ma-qr">Trung tâm Mã QR</a></li>
+            </ul>
+          </div>
+
+          <div class="span-2 footer__col">
+            <h3>Ứng dụng</h3>
+            <ul>
+              <li><a href="#giao-duc-du-lich">3 Hành trình</a></li>
+              <li><a href="#giao-duc-du-lich">Trắc nghiệm 10 câu</a></li>
+              <li><a href="#minh-bach-khao-sat">Chuẩn hóa nguồn</a></li>
+              <li><a href="#minh-bach-khao-sat">Phiếu đánh giá</a></li>
+            </ul>
+          </div>
+
+          <div class="span-4 footer__col">
+            <h3>Cổng thông tin tham khảo</h3>
+            <ul>
+              <li><a href="https://ich.unesco.org/" target="_blank" rel="noopener noreferrer">UNESCO — Di sản văn hóa phi vật thể</a></li>
+              <li><a href="https://bvhttdl.gov.vn/" target="_blank" rel="noopener noreferrer">Bộ Văn hóa, Thể thao và Du lịch</a></li>
+              <li><a href="https://svhttdl.gialai.gov.vn/" target="_blank" rel="noopener noreferrer">Sở Văn hóa, Thể thao và Du lịch Gia Lai</a></li>
+              <li><a href="https://ttvtct.svhttdl.gialai.gov.vn/" target="_blank" rel="noopener noreferrer">Trung tâm Võ thuật cổ truyền Gia Lai</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__legal">
+          <span>&copy; 2026 Dự án KHKT THPT Quốc học Quy Nhơn</span>
+          <details class="credits">
+            <summary>Nguồn tư liệu: VOV, VTC News, tư liệu sưu tầm dự án và OpenWeatherMap API</summary>
+            <p>Ảnh Nón ngựa Phú Gia (Báo Điện tử VOV); ảnh đoàn rước Lễ hội Cầu ngư (VTC News); ảnh hội Bài chòi, nghệ nhân Bài chòi và đoàn thuyền Cầu ngư (tư liệu sưu tầm trong hồ sơ dự án); đồ họa Tuồng Bình Định và Võ cổ truyền Bình Định (minh họa bổ sung giai đoạn hoàn thiện thực địa); dữ liệu thời tiết trực tuyến (OpenWeatherMap API). Thông tin liên hệ cá nhân được ẩn bảo mật theo quy định đạo đức nghiên cứu.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="actionbar" aria-label="Tác vụ nhanh">
+    <a class="btn btn--primary" href="#ban-do-so">Khám phá bản đồ số</a>
+  </nav>
+
+  <script src="js/qrcode.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/experiences.js"></script>
+  <script src="js/app.js"></script>
+
+  <script type="module" src="assets/system.js"></script>
+  <script type="module" src="assets/motion/motion.js"></script>
+  <script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
