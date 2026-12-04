@@ -698,12 +698,12 @@
             var qBtn = document.querySelector('[data-popup-qr="' + h.id + '"]');
             if (dBtn) {
               dBtn.addEventListener('click', function () {
-                self.onOpenDetail(h.id);
+                self.onOpenDetail(h.id, pt.id);
               });
             }
             if (qBtn) {
               qBtn.addEventListener('click', function () {
-                self.onOpenQR(h.id);
+                self.onOpenQR(h.id, pt.id);
               });
             }
           }, 20);
@@ -874,8 +874,8 @@
 
       var btnD = document.getElementById('svg-card-detail');
       var btnQ = document.getElementById('svg-card-qr');
-      if (btnD) btnD.addEventListener('click', function () { self.onOpenDetail(h.id); });
-      if (btnQ) btnQ.addEventListener('click', function () { self.onOpenQR(h.id); });
+      if (btnD) btnD.addEventListener('click', function () { self.onOpenDetail(h.id, pt.id); });
+      if (btnQ) btnQ.addEventListener('click', function () { self.onOpenQR(h.id, pt.id); });
     },
 
     selectPoint: function (pointId) {

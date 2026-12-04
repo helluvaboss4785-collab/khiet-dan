@@ -35,7 +35,7 @@
       }
       if (global.HeritageMap) {
         global.HeritageMap.init({
-          onOpenDetail: function (id) { self.openHeritageModal(id); },
+          onOpenDetail: function (id, pointId) { self.openHeritageModal(id, pointId); },
           onOpenQR: function (id) { self.focusQRForHeritage(id); },
           onQuickAddAtCoords: function (lat, lng) { self.openAddPointModal(lat, lng); }
         });
@@ -302,92 +302,187 @@
       });
     },
 
-    openHeritageModal: function (heritageId) {
+    getPointForModal: function (heritageId, pointId) {
+      var pts = global.HeritageMap ? global.HeritageMap.getAllPoints() : global.HERITAGE_DATA.mapPoints;
+      if (pointId) {
+        for (var i = 0; i < pts.length; i++) {
+          if (pts[i].id === pointId) return pts[i];
+        }
+      }
+      for (var j = 0; j < pts.length; j++) {
+        if (pts[j].heritageId === heritageId) return pts[j];
+      }
+      return null;
+    },
+
+    openHeritageModal: function (heritageId, pointId) {
       var h = this.getHeritage(heritageId);
       var modal = document.getElementById('heritage-modal');
       var content = document.getElementById('modal-dossier-body');
       var titleEl = document.getElementById('modal-title');
       if (!h || !modal || !content) return;
 
+      var pt = this.getPointForModal(heritageId, pointId);
       this.stopAudioGuide();
       this.lastFocusedEl = document.activeElement;
-      if (titleEl) titleEl.textContent = h.name;
+      if (titleEl) titleEl.textContent = pt ? pt.name : h.name;
+
+      var labelEl = modal.querySelector('.modal-head .t-label');
+      if (labelEl) labelEl.textContent = h.category + ' • ' + h.recognition;
 
       var valuesHtml = h.values.map(function (v) { return '<li>' + v + '</li>'; }).join('');
       var digitalHtml = h.digitalProducts.items.map(function (d) { return '<li>' + d + '</li>'; }).join('');
       var sourcesHtml = h.sources
         .map(function (s) {
-          return '<li><a href="' + s.url + '" target="_blank" rel="noopener noreferrer">' + s.title + '</a></li>';
+          return '<a href="' + s.url + '" target="_blank" rel="noopener noreferrer">' + s.title + '</a>';
         })
-        .join('');
+        .join(' • ');
+
+      var latText = pt ? pt.lat.toFixed(4) : '13.9000';
+      var lngText = pt ? pt.lng.toFixed(4) : '109.1200';
+      var coordsFull = pt ? ('Vĩ độ ' + pt.lat + ' • Kinh độ ' + pt.lng) : h.space.coordinatesText;
+      var addressText = pt ? (pt.name + ', ' + pt.locality) : h.space.location;
+      var introText = pt ? (pt.summary + ' ' + h.shortSummary) : h.shortSummary;
+      var base = this.getDefaultBaseUrl().split('?')[0].split('#')[0];
+      var qrUrl = pt ? (base + '?di-san=' + h.id + '&diem=' + pt.id) : (base + '?di-san=' + h.id);
+      var mapsDirUrl = pt
+        ? ('https://www.google.com/maps/dir/?api=1&destination=' + pt.lat + ',' + pt.lng)
+        : ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(h.space.location));
 
       content.innerHTML =
-        '<div class="audio-guide-bar">' +
-        '  <button type="button" class="btn-mini btn-mini-primary" id="modal-audio-btn">Nghe thuyết minh (Audio Guide)</button>' +
-        '  <span class="source-note-small" id="modal-audio-status" style="margin:0">Nhấn phát để nghe giới thiệu di sản bằng giọng đọc tiếng Việt</span>' +
+        '<div class="dossier-scroll-body">' +
+        '  <div class="dossier-hero">' +
+        '    <img src="' + h.image + '" alt="' + h.imageAlt + '">' +
+        '    <div class="dossier-hero-badges">' +
+        '      <span class="dossier-hero-pill">' + h.verification.statusText + '</span>' +
+        '      <span class="dossier-hero-pill dossier-hero-coord">' + latText + ', ' + lngText + '</span>' +
+        '    </div>' +
+        '  </div>' +
+
+        '  <div class="dossier-card">' +
+        '    <div class="dossier-card-head">' +
+        '      <span class="dossier-num">1</span>' +
+        '      <h4>GIỚI THIỆU &amp; GIÁ TRỊ TIÊU BIỂU</h4>' +
+        '    </div>' +
+        '    <p class="dossier-lead">' + introText + '</p>' +
+        '    <ul class="dossier-ul">' + valuesHtml + '</ul>' +
+        '  </div>' +
+
+        '  <div class="dossier-card">' +
+        '    <div class="dossier-card-head">' +
+        '      <span class="dossier-num">2</span>' +
+        '      <h4>KHÔNG GIAN THỰC HÀNH &amp; XÁC MINH</h4>' +
+        '    </div>' +
+        '    <div class="dossier-meta-list">' +
+        '      <div class="dossier-meta-row"><span class="dossier-ico" aria-hidden="true">📍</span><div><strong>Địa chỉ cụ thể:</strong> ' + addressText + '</div></div>' +
+        '      <div class="dossier-meta-row"><span class="dossier-ico" aria-hidden="true">🧭</span><div><strong>Tọa độ địa lý:</strong> <span class="mono-text">' + coordsFull + '</span></div></div>' +
+        '      <div class="dossier-meta-row"><span class="dossier-ico" aria-hidden="true">📖</span><div><strong>Nguồn xác minh:</strong> ' + sourcesHtml + '<div class="source-note-small">' + h.verification.note + '</div></div></div>' +
+        '    </div>' +
+        '  </div>' +
+
+        '  <div class="dossier-card">' +
+        '    <div class="dossier-card-head">' +
+        '      <span class="dossier-num">3</span>' +
+        '      <h4>NGHỆ NHÂN &amp; CỘNG ĐỒNG CHỦ THỂ</h4>' +
+        '    </div>' +
+        '    <div class="dossier-artisan-box">' +
+        '      <span class="dossier-artisan-ico" aria-hidden="true">👥</span>' +
+        '      <div>' +
+        '        <p class="dossier-artisan-text">' + h.practitioners + '</p>' +
+        '        <p class="dossier-consent-note">* Thông tin không gian thực hành được công bố với sự đồng thuận của chủ thể di sản.</p>' +
+        '      </div>' +
+        '    </div>' +
+        '  </div>' +
+
+        '  <div class="dossier-card">' +
+        '    <div class="dossier-card-head">' +
+        '      <span class="dossier-num">4</span>' +
+        '      <h4>TƯ LIỆU SỐ &amp; THUYẾT MINH ÂM THANH</h4>' +
+        '    </div>' +
+        '    <div class="audio-guide-card">' +
+        '      <button type="button" class="audio-play-circle" id="modal-audio-btn" aria-label="Phát thuyết minh di sản">' +
+        '        <span id="modal-audio-icon">▶</span>' +
+        '      </button>' +
+        '      <div class="audio-guide-info">' +
+        '        <strong>Audio Guide: Nghe kể chuyện di sản</strong>' +
+        '        <span id="modal-audio-status">Nhấn phát để nghe thuyết minh tự động</span>' +
+        '      </div>' +
+        '      <span class="audio-tts-tag">TTS / Podcast</span>' +
+        '    </div>' +
+        '    <div class="dossier-media-grid">' +
+        '      <button type="button" class="dossier-action-tile" id="modal-go-exp">' +
+        '        <span class="tile-ico tile-ico--video" aria-hidden="true">▶</span>' +
+        '        <span><strong>Trải nghiệm &amp; Tư liệu số</strong><small>Mở mô-đun tương tác</small></span>' +
+        '      </button>' +
+        '      <button type="button" class="dossier-action-tile" id="modal-copy-cite">' +
+        '        <span class="tile-ico tile-ico--copy" aria-hidden="true">⧉</span>' +
+        '        <span><strong>Sao chép trích dẫn</strong><small>Dùng cho báo cáo KHKT</small></span>' +
+        '      </button>' +
+        '    </div>' +
+        '  </div>' +
+
+        '  <div class="dossier-card">' +
+        '    <div class="dossier-card-head">' +
+        '      <span class="dossier-num">5</span>' +
+        '      <h4>TRẢI NGHIỆM VĂN HÓA &amp; MÃ QR ĐIỂM DI SẢN</h4>' +
+        '    </div>' +
+        '    <div class="dossier-exp-box">' +
+        '      <strong>' + h.digitalProducts.label + '</strong>' +
+        '      <ul class="dossier-ul">' + digitalHtml + '</ul>' +
+        '    </div>' +
+        '    <div class="dossier-qr-box">' +
+        '      <div class="dossier-qr-frame"><canvas id="modal-point-qr" width="96" height="96" aria-label="Mã QR điểm di sản"></canvas></div>' +
+        '      <div class="dossier-qr-info">' +
+        '        <strong>Mã QR định danh hồ sơ di sản</strong>' +
+        '        <p>Quét mã tại điểm di sản hoặc trên ấn phẩm truyền thông để mở trực tiếp hồ sơ số này.</p>' +
+        '        <button type="button" class="dossier-qr-dl" id="modal-download-qr">⬇ Tải ảnh mã QR này</button>' +
+        '      </div>' +
+        '    </div>' +
+        '  </div>' +
         '</div>' +
-        '<div class="dossier-fields">' +
-        '  <div class="dossier-block">' +
-        '    <h4>1. Nhận diện di sản</h4>' +
-        '    <p><strong>Loại hình:</strong> ' + h.category + '<br><strong>Ghi danh:</strong> ' + h.recognition + '</p>' +
-        '  </div>' +
-        '  <div class="dossier-block">' +
-        '    <h4>2. Không gian &amp; Địa điểm thực hành</h4>' +
-        '    <p><strong>Địa bàn:</strong> ' + h.space.location + '<br><strong>Bối cảnh:</strong> ' + h.space.context + '<br><strong>Tọa độ tham chiếu công khai:</strong> ' + h.space.coordinatesText + '</p>' +
-        '  </div>' +
-        '  <div class="dossier-block">' +
-        '    <h4>3. Giá trị văn hóa – lịch sử – giáo dục</h4>' +
-        '    <ul>' + valuesHtml + '</ul>' +
-        '  </div>' +
-        '  <div class="dossier-block">' +
-        '    <h4>4. Chủ thể thực hành &amp; trao truyền</h4>' +
-        '    <p>' + h.practitioners + '</p>' +
-        '  </div>' +
-        '  <div class="dossier-block">' +
-        '    <h4>5. Bộ sản phẩm số ưu tiên</h4>' +
-        '    <ul>' + digitalHtml + '</ul>' +
-        '  </div>' +
-        '  <div class="dossier-block">' +
-        '    <h4>6. Liên kết nguồn tham khảo chính thống</h4>' +
-        '    <ul>' + sourcesHtml + '</ul>' +
-        '  </div>' +
-        '  <div class="dossier-block">' +
-        '    <h4>7. Trạng thái kiểm chứng dữ liệu</h4>' +
-        '    <p><span class="status-pill status-' + h.verification.status + '">' + h.verification.statusText + '</span></p>' +
-        '    <p style="margin-top:8px">' + h.verification.note + '</p>' +
-        '  </div>' +
-        '  <div class="map-popup-actions">' +
-        '    <button type="button" class="btn btn-primary" id="modal-go-map">Định vị trên Bản đồ số</button>' +
-        '    <button type="button" class="btn btn-outline" id="modal-go-exp">Mở trải nghiệm đặc thù</button>' +
-        '    <button type="button" class="btn btn-outline" id="modal-go-qr">Tạo mã QR di sản</button>' +
-        '    <button type="button" class="btn btn-outline" id="modal-copy-cite">Sao chép trích dẫn</button>' +
-        '  </div>' +
+
+        '<div class="dossier-sticky-footer">' +
+        '  <a href="' + mapsDirUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn--primary dossier-dir-btn">Chỉ đường Google Maps</a>' +
+        '  <button type="button" class="btn btn--secondary" id="modal-go-map">Định vị bản đồ</button>' +
         '</div>';
 
       modal.hidden = false;
       var closeBtn = document.getElementById('modal-close-btn');
       if (closeBtn) closeBtn.focus();
 
+      var qrCanvas = document.getElementById('modal-point-qr');
+      if (qrCanvas && global.HeritageQR) {
+        global.HeritageQR.renderToCanvas(qrCanvas, qrUrl, { size: 96, quiet: 2 });
+      }
+
       var self = this;
       document.getElementById('modal-audio-btn').addEventListener('click', function () {
-        self.toggleAudioGuide(h);
+        self.toggleAudioGuide(h, pt);
       });
       document.getElementById('modal-copy-cite').addEventListener('click', function () {
         self.copyHeritageCitation(h);
       });
+      document.getElementById('modal-download-qr').addEventListener('click', function () {
+        if (global.HeritageQR) {
+          var qrTitle = pt ? pt.name : h.name;
+          var qrSub = pt ? pt.locality : h.recognition;
+          var qrFile = 'qr-' + (pt ? pt.id : h.id) + '.png';
+          global.HeritageQR.downloadPNG(qrUrl, qrTitle, qrSub, qrFile);
+          self.showToast('Đã tải ảnh mã QR của "' + qrTitle + '"!');
+        }
+      });
       document.getElementById('modal-go-map').addEventListener('click', function () {
         self.closeHeritageModal();
         self.scrollToId('ban-do-so');
-        if (global.HeritageMap) global.HeritageMap.focusHeritage(h.id);
+        if (global.HeritageMap) {
+          if (pt) global.HeritageMap.selectPoint(pt.id);
+          else global.HeritageMap.focusHeritage(h.id);
+        }
       });
       document.getElementById('modal-go-exp').addEventListener('click', function () {
         self.closeHeritageModal();
         self.scrollToId('trai-nghiem');
         if (global.HeritageExperiences) global.HeritageExperiences.setTab(h.digitalProducts.experienceTab);
-      });
-      document.getElementById('modal-go-qr').addEventListener('click', function () {
-        self.closeHeritageModal();
-        self.focusQRForHeritage(h.id);
       });
     },
 
@@ -413,7 +508,7 @@
       }, 3400);
     },
 
-    toggleAudioGuide: function (h) {
+    toggleAudioGuide: function (h, pt) {
       if (this.isSpeaking) {
         this.stopAudioGuide();
         return;
@@ -424,17 +519,19 @@
       }
       var self = this;
       global.speechSynthesis.cancel();
-      var textToRead = h.name + '. ' + h.recognition + '. Địa bàn: ' + h.space.location + '. ' + h.shortSummary + ' Chủ thể thực hành: ' + h.practitioners;
+      var title = pt ? pt.name : h.name;
+      var loc = pt ? pt.locality : h.space.location;
+      var textToRead = title + '. ' + h.recognition + '. Địa bàn: ' + loc + '. ' + h.shortSummary + ' Chủ thể thực hành: ' + h.practitioners;
       var utterance = new global.SpeechSynthesisUtterance(textToRead);
       utterance.lang = 'vi-VN';
       utterance.rate = 0.95;
 
-      var btn = document.getElementById('modal-audio-btn');
+      var icon = document.getElementById('modal-audio-icon');
       var status = document.getElementById('modal-audio-status');
 
       utterance.onstart = function () {
         self.isSpeaking = true;
-        if (btn) btn.textContent = 'Dừng thuyết minh';
+        if (icon) icon.textContent = '■';
         if (status) status.textContent = 'Đang phát thuyết minh di sản...';
       };
       utterance.onend = function () {
@@ -453,10 +550,10 @@
         global.speechSynthesis.cancel();
       }
       this.isSpeaking = false;
-      var btn = document.getElementById('modal-audio-btn');
+      var icon = document.getElementById('modal-audio-icon');
       var status = document.getElementById('modal-audio-status');
-      if (btn) btn.textContent = 'Nghe thuyết minh (Audio Guide)';
-      if (status) status.textContent = 'Nhấn phát để nghe giới thiệu di sản bằng giọng đọc tiếng Việt';
+      if (icon) icon.textContent = '▶';
+      if (status) status.textContent = 'Nhấn phát để nghe thuyết minh tự động';
     },
 
     copyHeritageCitation: function (h) {
