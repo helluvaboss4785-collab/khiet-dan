@@ -206,10 +206,40 @@
               <button type="button" class="mode-btn" id="btn-mode-svg" role="tab">Bản đồ đồ họa (Offline)</button>
             </div>
             <button type="button" class="btn-mini btn-mini-primary" id="btn-add-point">+ Thêm điểm</button>
-            <button type="button" class="btn-mini" id="btn-data-mymaps">Dữ liệu CSV</button>
+            <button type="button" class="btn-mini" id="btn-data-mymaps">Dữ liệu GIS / CSV</button>
             <button type="button" class="btn btn--secondary" id="btn-map-fullscreen" aria-expanded="false">Mở toàn bản đồ</button>
           </div>
         </div>
+
+        <div class="gis-toolbar" id="gis-toolbar" aria-label="Công cụ WebGIS và phân tích không gian">
+          <div class="gis-group">
+            <span class="gis-group-label">Lớp GIS:</span>
+            <label class="gis-check"><input type="checkbox" data-gis-layer="points" checked> Điểm di sản</label>
+            <label class="gis-check"><input type="checkbox" data-gis-layer="buffers"> Vùng đệm bảo tồn</label>
+            <label class="gis-check"><input type="checkbox" data-gis-layer="zones"> Vùng văn hóa</label>
+            <label class="gis-check"><input type="checkbox" data-gis-layer="customGeoJson" disabled> GeoJSON nhập</label>
+          </div>
+          <div class="gis-group">
+            <span class="gis-group-label">Phân tích:</span>
+            <button type="button" class="btn-mini" data-gis-tool="distance" title="Đo khoảng cách trắc địa">Đo khoảng cách</button>
+            <button type="button" class="btn-mini" data-gis-tool="area" title="Đo diện tích đa giác">Đo diện tích</button>
+            <button type="button" class="btn-mini" data-gis-tool="buffer" title="Truy vấn điểm di sản trong vùng đệm">Vùng đệm</button>
+            <select id="gis-buffer-radius" class="gis-select" aria-label="Bán kính vùng đệm">
+              <option value="1000">1 km</option>
+              <option value="3000">3 km</option>
+              <option value="5000" selected>5 km</option>
+              <option value="10000">10 km</option>
+            </select>
+            <button type="button" class="btn-mini" id="gis-tool-clear" title="Xóa kết quả đo">Xóa đo</button>
+            <button type="button" class="btn-mini" id="btn-gis-locate" title="Định vị GPS hiện tại">GPS của tôi</button>
+            <label class="btn-mini gis-import-btn" title="Nạp tệp GeoJSON (RFC 7946) lên bản đồ">
+              Nhập GeoJSON
+              <input type="file" id="gis-import-geojson" accept=".geojson,.json,application/geo+json,application/json" hidden>
+            </label>
+          </div>
+        </div>
+
+        <div class="gis-analysis-result" id="gis-analysis-result" hidden aria-live="polite"></div>
 
         <div class="map-notice" id="map-notice" hidden></div>
         <div class="map-route-banner" id="map-route-banner" hidden>
@@ -226,12 +256,14 @@
               <button type="button" class="basemap-btn is-active" data-basemap="street">Hành chính</button>
               <button type="button" class="basemap-btn" data-basemap="satellite">Vệ tinh</button>
               <button type="button" class="basemap-btn" data-basemap="topo">Địa hình</button>
+              <button type="button" class="basemap-btn" data-basemap="osm">OSM</button>
             </div>
             <div id="leaflet-map" hidden></div>
             <div class="svg-map-wrap" id="svg-map-wrap">
               <div class="svg-map-canvas" id="svg-map-canvas"></div>
               <div class="svg-selected-card" id="svg-selected-card"></div>
             </div>
+            <div class="gis-coord-bar" id="gis-coord-bar" aria-live="polite"></div>
           </div>
 
           <aside class="map-sidebar" aria-label="Danh sách điểm di sản đã lọc">
@@ -548,15 +580,15 @@
     <div class="modal-panel modal-panel--wide">
       <div class="modal-head">
         <div>
-          <span class="t-label muted">Tương thích Google My Maps</span>
-          <h2 id="data-mymaps-title">Bảng dữ liệu điểm di sản &amp; Xuất CSV</h2>
+          <span class="t-label muted">Chuẩn OGC GeoJSON / KML / WKT &amp; Google My Maps</span>
+          <h2 id="data-mymaps-title">Dữ liệu Không gian GIS &amp; Xuất đa định dạng</h2>
         </div>
         <button type="button" class="modal-close" id="data-mymaps-close-btn" aria-label="Đóng bảng dữ liệu">Đóng</button>
       </div>
       <div class="data-mymaps-body">
         <div class="ethics-box" style="margin-bottom:16px">
           <p class="source-note-small" style="margin:0">
-            <strong>Hướng dẫn đưa lên Google My Maps:</strong> Tải xuống tệp CSV (mã hóa UTF-8 BOM) bên dưới &rarr; Mở Google My Maps &rarr; Tạo bản đồ mới &rarr; Chọn <strong>Import (Nhập)</strong> &rarr; Chọn cột <code>ViDo</code> và <code>KinhDo</code> để định vị.
+            <strong>Hỗ trợ chuẩn GIS:</strong> Xuất trực tiếp <strong>GeoJSON (RFC 7946)</strong> hoặc <strong>KML 2.2</strong> để mở trong QGIS, ArcGIS, Google Earth; hoặc xuất <strong>CSV kèm cột WKT</strong> (<code>POINT(lng lat)</code>) để nhập vào Google My Maps / phần mềm GIS.
           </p>
         </div>
         <div class="table-scroll">
@@ -573,9 +605,13 @@
             <tbody id="mymaps-preview-tbody"></tbody>
           </table>
         </div>
-        <div class="qr-actions" style="margin-top:16px;justify-content:space-between">
+        <div class="qr-actions" style="margin-top:16px;justify-content:space-between;flex-wrap:wrap;gap:8px">
           <button type="button" class="btn-mini" id="btn-reset-custom-points">Khôi phục dữ liệu gốc</button>
-          <button type="button" class="btn btn--primary" id="btn-export-mymaps-csv">Tải xuống file CSV (Google My Maps)</button>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button type="button" class="btn btn--secondary" id="btn-export-geojson">Xuất GeoJSON (.geojson)</button>
+            <button type="button" class="btn btn--secondary" id="btn-export-kml">Xuất KML (.kml)</button>
+            <button type="button" class="btn btn--primary" id="btn-export-mymaps-csv">Xuất CSV + WKT</button>
+          </div>
         </div>
       </div>
     </div>
@@ -654,6 +690,7 @@
 
   <script src="js/qrcode.min.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/gis.js"></script>
   <script src="js/weather.js"></script>
   <script src="js/map.js"></script>
   <script src="js/experiences.js"></script>

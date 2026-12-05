@@ -2225,7 +2225,7 @@ body.map-fullscreen-open header.nav {
 .basemap-switcher {
   position: absolute;
   top: 12px;
-  left: 12px;
+  left: 54px;
   z-index: 450;
   display: inline-flex;
   gap: 6px;
@@ -2450,8 +2450,10 @@ body.map-fullscreen-open header.nav {
     grid-template-columns: 1fr;
   }
   .basemap-switcher {
-    top: 8px;
-    left: 8px;
+    top: 10px;
+    left: 52px;
+    max-width: calc(100% - 62px);
+    overflow-x: auto;
   }
   .basemap-btn {
     padding: 5px 9px;
@@ -2825,4 +2827,147 @@ body.map-fullscreen-open header.nav {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* ==========================================================================
+   WEBGIS STANDARDS TOOLBAR, CRS READOUT & SPATIAL ANALYSIS
+   ========================================================================== */
+.gis-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  background: var(--p-surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-md);
+  font-size: 13px;
+}
+
+.gis-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.gis-group-label {
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--p-muted);
+  margin-right: 2px;
+}
+
+.gis-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--p-ink);
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--p-bg);
+  border: 1px solid var(--line-soft);
+}
+
+.gis-check input {
+  accent-color: var(--p-accent);
+  margin: 0;
+}
+
+.gis-check:has(input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.gis-select {
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line-soft);
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font-family: var(--font-text);
+}
+
+.gis-import-btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.gis-toolbar [data-gis-tool].is-active {
+  background: var(--p-accent);
+  color: var(--p-accent-ink);
+  border-color: var(--p-accent);
+}
+
+.gis-analysis-result {
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  background: #f9efe6;
+  border: 1px solid rgba(180, 59, 39, 0.28);
+  border-left: 4px solid var(--p-accent);
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--p-ink);
+}
+
+.gis-analysis-result[hidden] {
+  display: none;
+}
+
+.gis-buffer-list {
+  margin: 6px 0 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.gis-coord-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 7px 12px;
+  background: rgba(28, 25, 23, 0.92);
+  color: #faf6ef;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.4;
+  border-top: 1px solid rgba(250, 246, 239, 0.14);
+}
+
+.gis-coord-bar:empty {
+  display: none;
+}
+
+.gis-coord-label {
+  font-family: var(--font-text);
+  font-weight: 700;
+  color: #f6ecd8;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(180, 59, 39, 0.85);
+}
+
+#leaflet-map.is-measuring {
+  cursor: crosshair !important;
+}
+
+.map-stage {
+  display: flex;
+  flex-direction: column;
+}
+
+.map-stage > #leaflet-map,
+.map-stage > .svg-map-wrap {
+  flex: 1 1 auto;
 }

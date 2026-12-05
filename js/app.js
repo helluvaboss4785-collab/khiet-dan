@@ -649,6 +649,8 @@
       var modal = document.getElementById('data-mymaps-modal');
       var closeBtn = document.getElementById('data-mymaps-close-btn');
       var exportBtn = document.getElementById('btn-export-mymaps-csv');
+      var exportGeoJsonBtn = document.getElementById('btn-export-geojson');
+      var exportKmlBtn = document.getElementById('btn-export-kml');
       var resetBtn = document.getElementById('btn-reset-custom-points');
 
       if (!modal) return;
@@ -658,6 +660,8 @@
         if (e.target === modal) modal.hidden = true;
       });
       if (exportBtn) exportBtn.addEventListener('click', function () { self.exportMapPointsCSV(); });
+      if (exportGeoJsonBtn) exportGeoJsonBtn.addEventListener('click', function () { self.exportMapPointsGeoJSON(); });
+      if (exportKmlBtn) exportKmlBtn.addEventListener('click', function () { self.exportMapPointsKML(); });
       if (resetBtn) {
         resetBtn.addEventListener('click', function () {
           if (global.HeritageMap) global.HeritageMap.resetCustomPoints();
@@ -692,17 +696,59 @@
       modal.hidden = false;
     },
 
+    downloadTextFile: function (content, filename, mimeType) {
+      var blob = new Blob([content], { type: mimeType });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    },
+
+    exportMapPointsGeoJSON: function () {
+      if (!global.HeritageGIS) return;
+      var points = global.HeritageMap ? global.HeritageMap.getAllPoints() : global.HERITAGE_DATA.mapPoints;
+      var fc = global.HeritageGIS.buildHeritageGeoJSON(points, global.HERITAGE_DATA.heritages);
+      var routeFc = global.HeritageGIS.buildRoutesGeoJSON(global.HERITAGE_DATA.tourismRoutes, points);
+      fc.features = fc.features.concat(routeFc.features);
+      this.downloadTextFile(
+        JSON.stringify(fc, null, 2),
+        'Di_San_Gia_Lai_Dong.geojson',
+        'application/geo+json;charset=utf-8;'
+      );
+      this.showToast('Đã xuất tệp GeoJSON (RFC 7946) kèm điểm & tuyến hành trình!');
+    },
+
+    exportMapPointsKML: function () {
+      if (!global.HeritageGIS) return;
+      var points = global.HeritageMap ? global.HeritageMap.getAllPoints() : global.HERITAGE_DATA.mapPoints;
+      var fc = global.HeritageGIS.buildHeritageGeoJSON(points, global.HERITAGE_DATA.heritages);
+      var routeFc = global.HeritageGIS.buildRoutesGeoJSON(global.HERITAGE_DATA.tourismRoutes, points);
+      fc.features = fc.features.concat(routeFc.features);
+      var kml = global.HeritageGIS.toKML(fc);
+      this.downloadTextFile(
+        kml,
+        'Di_San_Gia_Lai_Dong.kml',
+        'application/vnd.google-earth.kml+xml;charset=utf-8;'
+      );
+      this.showToast('Đã xuất tệp KML 2.2 (Google Earth / QGIS)!');
+    },
+
     exportMapPointsCSV: function () {
       var points = global.HeritageMap ? global.HeritageMap.getAllPoints() : global.HERITAGE_DATA.mapPoints;
       var base = this.getDefaultBaseUrl().split('?')[0].split('#')[0];
       var esc = function (val) {
         return '"' + String(val || '').replace(/"/g, '""') + '"';
       };
-      var headers = ['STT', 'TenDiemDiSan', 'NhomDiSan', 'DiaBan', 'ViDo', 'KinhDo', 'TomTat', 'MaQR'];
+      var headers = ['STT', 'TenDiemDiSan', 'NhomDiSan', 'DiaBan', 'ViDo', 'KinhDo', 'WKT', 'TomTat', 'MaQR'];
       var self = this;
       var rows = points.map(function (pt, idx) {
         var h = self.getHeritage(pt.heritageId);
         var qrLink = base + '?di-san=' + pt.heritageId + '&diem=' + pt.id;
+        var wkt = 'POINT (' + pt.lng + ' ' + pt.lat + ')';
         return [
           idx + 1,
           esc(pt.name),
@@ -710,21 +756,14 @@
           esc(pt.locality),
           pt.lat,
           pt.lng,
+          esc(wkt),
           esc(pt.summary),
           esc(qrLink)
         ].join(',');
       });
       var csv = '\uFEFF' + [headers.join(',')].concat(rows).join('\n');
-      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url;
-      a.download = 'Du_Lieu_Ban_Do_So_Di_San_Gia_Lai_Dong.csv';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      this.showToast('Đã tải xuống tệp CSV chuẩn cho Google My Maps!');
+      this.downloadTextFile(csv, 'Du_Lieu_Ban_Do_So_Di_San_Gia_Lai_Dong.csv', 'text/csv;charset=utf-8;');
+      this.showToast('Đã tải xuống tệp CSV + WKT chuẩn GIS!');
     },
 
     /* ---------------- TRUNG TÂM MÃ QR DI SẢN ---------------- */

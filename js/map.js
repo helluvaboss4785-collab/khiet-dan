@@ -15,10 +15,25 @@
     leafletBasemapLayer: null,
     leafletLayer: null,
     leafletRouteLayer: null,
+    leafletBufferLayer: null,
+    leafletZoneLayer: null,
+    leafletMeasureLayer: null,
+    leafletCustomGeoJsonLayer: null,
+    leafletUserLayer: null,
     leafletMarkers: {},
     activeRouteId: null,
     selectedPointId: null,
     customPoints: [],
+    customGeoJsonData: null,
+    gisLayers: {
+      points: true,
+      buffers: false,
+      zones: false,
+      customGeoJson: true
+    },
+    gisTool: 'none', // 'none' | 'distance' | 'area' | 'buffer'
+    bufferRadiusMeters: 5000,
+    measureCoords: [],
     filters: {
       heritageId: 'all',
       level: 'all',
@@ -44,11 +59,14 @@
       this.updateModeButtons();
       this.applyFilters();
 
-      // Hiển thị thời tiết mặc định cho điểm trung tâm Quy Nhơn
+      // Hiển thị thời tiết & tọa độ CRS mặc định cho điểm trung tâm Quy Nhơn
       var allPts = this.getAllPoints();
-      if (global.HeritageWeather && allPts.length > 0) {
+      if (allPts.length > 0) {
         var defPt = this.getPointById('pt-quang-truong-qn') || allPts[0];
-        global.HeritageWeather.renderMapWeatherBar(defPt, false);
+        this.updateCoordReadout(defPt.lat, defPt.lng, defPt.name);
+        if (global.HeritageWeather) {
+          global.HeritageWeather.renderMapWeatherBar(defPt, false);
+        }
       }
 
       // Tải nền Leaflet không chặn khi có kết nối mạng
@@ -221,6 +239,68 @@
         });
       });
 
+      // GIS Layer toggles
+      document.querySelectorAll('[data-gis-layer]').forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          var layerName = this.getAttribute('data-gis-layer');
+          self.gisLayers[layerName] = !!this.checked;
+          self.renderCurrentMode();
+        });
+      });
+
+      // GIS Spatial Analysis tools
+      document.querySelectorAll('[data-gis-tool]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tool = this.getAttribute('data-gis-tool');
+          self.setGisTool(self.gisTool === tool ? 'none' : tool);
+        });
+      });
+
+      var bufferRadiusSelect = document.getElementById('gis-buffer-radius');
+      if (bufferRadiusSelect) {
+        bufferRadiusSelect.addEventListener('change', function () {
+          self.bufferRadiusMeters = parseInt(this.value, 10) || 5000;
+          if (self.gisLayers.buffers) self.renderCurrentMode();
+          if (self.gisTool === 'buffer' && self.measureCoords.length > 0) {
+            var last = self.measureCoords[self.measureCoords.length - 1];
+            self.runBufferQueryAt(last[0], last[1]);
+          }
+        });
+      }
+
+      var clearToolBtn = document.getElementById('gis-tool-clear');
+      if (clearToolBtn) {
+        clearToolBtn.addEventListener('click', function () {
+          self.clearGisToolData();
+        });
+      }
+
+      var locateBtn = document.getElementById('btn-gis-locate');
+      if (locateBtn) {
+        locateBtn.addEventListener('click', function () {
+          self.locateUser();
+        });
+      }
+
+      var importInput = document.getElementById('gis-import-geojson');
+      if (importInput) {
+        importInput.addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            try {
+              var parsed = JSON.parse(ev.target.result);
+              self.importGeoJSON(parsed, file.name);
+            } catch (err) {
+              self.showMapNotice('Tệp GeoJSON không hợp lệ: ' + err.message);
+            }
+            importInput.value = '';
+          };
+          reader.readAsText(file, 'utf-8');
+        });
+      }
+
       var fsBtn = document.getElementById('btn-map-fullscreen');
       var exitFsBtn = document.getElementById('btn-map-exit-fullscreen');
       var toggleFullscreen = function (forceState) {
@@ -281,6 +361,7 @@
       var btnSvg = document.getElementById('btn-mode-svg');
       var statusBadge = document.getElementById('map-mode-badge');
       var basemapSwitcher = document.getElementById('basemap-switcher');
+      var gisToolbar = document.getElementById('gis-toolbar');
 
       if (this.mode === 'leaflet') {
         if (leafletEl) leafletEl.hidden = false;
@@ -288,14 +369,16 @@
         if (btnLeaflet) btnLeaflet.classList.add('is-active');
         if (btnSvg) btnSvg.classList.remove('is-active');
         if (basemapSwitcher) basemapSwitcher.hidden = false;
-        if (statusBadge) statusBadge.textContent = 'Chế độ: Bản đồ địa lý (Leaflet)';
+        if (gisToolbar) gisToolbar.classList.remove('is-offline');
+        if (statusBadge) statusBadge.textContent = 'Chế độ: WebGIS Leaflet (EPSG:4326)';
       } else {
         if (leafletEl) leafletEl.hidden = true;
         if (svgEl) svgEl.hidden = false;
         if (btnLeaflet) btnLeaflet.classList.remove('is-active');
         if (btnSvg) btnSvg.classList.add('is-active');
         if (basemapSwitcher) basemapSwitcher.hidden = true;
-        if (statusBadge) statusBadge.textContent = 'Chế độ: Bản đồ đồ họa (Offline sẵn sàng)';
+        if (gisToolbar) gisToolbar.classList.add('is-offline');
+        if (statusBadge) statusBadge.textContent = 'Chế độ: Bản đồ đồ họa (Offline)';
       }
     },
 
@@ -321,8 +404,34 @@
       });
 
       this.switchBasemap(this.basemapType);
-      this.leafletLayer = global.L.layerGroup().addTo(this.leafletMap);
+      global.L.control.scale({ metric: true, imperial: false, position: 'bottomleft' }).addTo(this.leafletMap);
+
+      this.leafletZoneLayer = global.L.layerGroup().addTo(this.leafletMap);
+      this.leafletBufferLayer = global.L.layerGroup().addTo(this.leafletMap);
       this.leafletRouteLayer = global.L.layerGroup().addTo(this.leafletMap);
+      this.leafletCustomGeoJsonLayer = global.L.layerGroup().addTo(this.leafletMap);
+      this.leafletLayer = global.L.layerGroup().addTo(this.leafletMap);
+      this.leafletMeasureLayer = global.L.layerGroup().addTo(this.leafletMap);
+      this.leafletUserLayer = global.L.layerGroup().addTo(this.leafletMap);
+
+      // Thanh tọa độ CRS thời gian thực (EPSG:4326, DMS, EPSG:3857, UTM 49N)
+      this.leafletMap.on('mousemove', function (e) {
+        self.updateCoordReadout(e.latlng.lat, e.latlng.lng);
+      });
+
+      // Xử lý click cho công cụ Phân tích Không gian (Đo khoảng cách / Diện tích / Buffer)
+      this.leafletMap.on('click', function (e) {
+        if (self.gisTool === 'none') return;
+        var lat = e.latlng.lat;
+        var lng = e.latlng.lng;
+        if (self.gisTool === 'distance' || self.gisTool === 'area') {
+          self.measureCoords.push([lat, lng]);
+          self.renderMeasureOverlay();
+        } else if (self.gisTool === 'buffer') {
+          self.measureCoords = [[lat, lng]];
+          self.runBufferQueryAt(lat, lng);
+        }
+      });
 
       // Nhấp chuột phải lên bản đồ để lấy nhanh tọa độ thực địa
       this.leafletMap.on('contextmenu', function (e) {
@@ -363,6 +472,11 @@
           url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
           attribution: 'Map data &copy; OpenStreetMap, SRTM | OpenTopoMap',
           maxZoom: 17
+        },
+        osm: {
+          url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+          attribution: '&copy; OpenStreetMap contributors',
+          maxZoom: 19
         }
       };
       var cfg = configs[type] || configs.street;
@@ -611,10 +725,22 @@
       if (!this.leafletLayer || !this.leafletRouteLayer) return;
       this.leafletLayer.clearLayers();
       this.leafletRouteLayer.clearLayers();
+      if (this.leafletBufferLayer) this.leafletBufferLayer.clearLayers();
+      if (this.leafletZoneLayer) this.leafletZoneLayer.clearLayers();
+      if (this.leafletCustomGeoJsonLayer) this.leafletCustomGeoJsonLayer.clearLayers();
       this.leafletMarkers = {};
 
       var self = this;
       var points = this.getFilteredPoints();
+
+      // Lớp 1: Ranh giới vùng không gian văn hóa Gia Lai Đông (GeoJSON Polygon)
+      this.renderGisZonesLayer();
+
+      // Lớp 2: Vùng đệm bảo tồn (Buffer Polygon) quanh các điểm di sản
+      this.renderGisBuffersLayer(points);
+
+      // Lớp 3: GeoJSON người dùng nạp thêm
+      this.renderCustomGeoJsonLayer();
 
       // Vẽ tuyến du lịch nếu đang chọn
       var routePts = this.getActiveRoutePoints();
@@ -629,6 +755,8 @@
           opacity: 0.9
         }).addTo(this.leafletRouteLayer);
       }
+
+      if (!this.gisLayers.points) return;
 
       var featuredIds = {
         'pt-phu-gia': true,
@@ -873,8 +1001,15 @@
       this.renderSidebarList();
 
       var pt = this.getPointById(pointId);
-      if (pt && global.HeritageWeather) {
-        global.HeritageWeather.renderMapWeatherBar(pt, false);
+      if (pt) {
+        this.updateCoordReadout(pt.lat, pt.lng, pt.name);
+        if (global.HeritageWeather) {
+          global.HeritageWeather.renderMapWeatherBar(pt, false);
+        }
+        if (this.gisTool === 'buffer' && this.mode === 'leaflet') {
+          this.measureCoords = [[pt.lat, pt.lng]];
+          this.runBufferQueryAt(pt.lat, pt.lng, pt.name);
+        }
       }
 
       if (this.mode === 'leaflet' && this.leafletMap) {
@@ -930,6 +1065,321 @@
           this.renderSvgMap();
         }
       }
+    },
+
+    /* ---------------- CÔNG CỤ & LỚP DỮ LIỆU CHUẨN GIS ---------------- */
+    updateCoordReadout: function (lat, lng, label) {
+      var bar = document.getElementById('gis-coord-bar');
+      if (!bar || !global.HeritageGIS) return;
+      var epsg3857 = global.HeritageGIS.latLngToEPSG3857(lat, lng);
+      var utm = global.HeritageGIS.latLngToUTM49N(lat, lng);
+      var dms = global.HeritageGIS.latLngToDMS(lat, lng);
+
+      bar.innerHTML =
+        (label ? '<span class="gis-coord-label">' + label + '</span>' : '') +
+        '<span><strong>WGS84 (EPSG:4326):</strong> ' + Number(lat).toFixed(5) + ', ' + Number(lng).toFixed(5) + '</span>' +
+        '<span><strong>DMS:</strong> ' + dms + '</span>' +
+        '<span><strong>EPSG:3857:</strong> ' + Math.round(epsg3857.x) + ' m, ' + Math.round(epsg3857.y) + ' m</span>' +
+        '<span><strong>UTM ' + utm.zone + ':</strong> E ' + Math.round(utm.easting) + ' m, N ' + Math.round(utm.northing) + ' m</span>';
+    },
+
+    renderGisZonesLayer: function () {
+      if (!this.leafletZoneLayer || !this.gisLayers.zones || !global.HeritageGIS || typeof global.L === 'undefined') return;
+      var zonesGeoJson = global.HeritageGIS.buildAdminZonesGeoJSON();
+      global.L.geoJSON(zonesGeoJson, {
+        style: function (feature) {
+          var color = (feature.properties && feature.properties.color) || '#1F5E78';
+          return {
+            color: color,
+            weight: 1.8,
+            dashArray: '5 5',
+            fillColor: color,
+            fillOpacity: 0.08
+          };
+        },
+        onEachFeature: function (feature, layer) {
+          var p = feature.properties || {};
+          layer.bindPopup(
+            '<div class="map-popup"><div class="map-popup-body">' +
+              '<div class="map-popup-tag">Vùng không gian văn hóa (GeoJSON Polygon)</div>' +
+              '<h4>' + (p.name || 'Khu vực') + '</h4>' +
+              '<p class="map-popup-desc">' + (p.focus || '') + '</p>' +
+              '<p class="map-popup-loc" style="margin-top:6px">' + (p.note || '') + '</p>' +
+            '</div></div>'
+          );
+        }
+      }).addTo(this.leafletZoneLayer);
+    },
+
+    renderGisBuffersLayer: function (points) {
+      if (!this.leafletBufferLayer || !this.gisLayers.buffers || !global.HeritageGIS || typeof global.L === 'undefined') return;
+      var self = this;
+      var radius = this.bufferRadiusMeters || 5000;
+      (points || []).forEach(function (pt) {
+        var h = self.getHeritageById(pt.heritageId);
+        var color = (h && h.color) || '#B43B27';
+        var ring = global.HeritageGIS.createCirclePolygonCoords(pt.lat, pt.lng, radius, 48);
+        var geojsonFeature = {
+          type: 'Feature',
+          geometry: { type: 'Polygon', coordinates: ring },
+          properties: { name: pt.name, radius: radius }
+        };
+        global.L.geoJSON(geojsonFeature, {
+          style: {
+            color: color,
+            weight: 1.5,
+            fillColor: color,
+            fillOpacity: 0.12
+          }
+        }).addTo(self.leafletBufferLayer);
+      });
+    },
+
+    renderCustomGeoJsonLayer: function () {
+      if (!this.leafletCustomGeoJsonLayer || !this.gisLayers.customGeoJson || !this.customGeoJsonData || typeof global.L === 'undefined') return;
+      global.L.geoJSON(this.customGeoJsonData, {
+        style: {
+          color: '#0F766E',
+          weight: 2.5,
+          fillColor: '#14B8A6',
+          fillOpacity: 0.18
+        },
+        pointToLayer: function (feature, latlng) {
+          return global.L.circleMarker(latlng, {
+            radius: 7,
+            fillColor: '#0F766E',
+            color: '#FAF6EF',
+            weight: 2,
+            fillOpacity: 0.9
+          });
+        },
+        onEachFeature: function (feature, layer) {
+          var props = feature.properties || {};
+          var keys = Object.keys(props).slice(0, 6);
+          var rows = keys
+            .map(function (k) {
+              return '<div><strong>' + k + ':</strong> ' + String(props[k]) + '</div>';
+            })
+            .join('');
+          layer.bindPopup(
+            '<div class="map-popup"><div class="map-popup-body">' +
+              '<div class="map-popup-tag">Lớp GeoJSON nhập ngoài</div>' +
+              '<h4>' + (props.name || props.ten || 'Đối tượng không gian') + '</h4>' +
+              '<div style="font-size:12px;line-height:1.5">' + (rows || 'Không có thuộc tính') + '</div>' +
+            '</div></div>'
+          );
+        }
+      }).addTo(this.leafletCustomGeoJsonLayer);
+    },
+
+    importGeoJSON: function (geojsonObj, fileName) {
+      if (!geojsonObj || (geojsonObj.type !== 'FeatureCollection' && geojsonObj.type !== 'Feature' && !geojsonObj.coordinates)) {
+        this.showMapNotice('Dữ liệu không đúng chuẩn GeoJSON (RFC 7946).');
+        return;
+      }
+      this.customGeoJsonData = geojsonObj;
+      this.gisLayers.customGeoJson = true;
+      var cb = document.querySelector('[data-gis-layer="customGeoJson"]');
+      if (cb) {
+        cb.checked = true;
+        cb.disabled = false;
+      }
+      if (this.mode !== 'leaflet' && typeof global.L !== 'undefined') {
+        this.switchMode('leaflet');
+      } else {
+        this.renderCurrentMode();
+      }
+      if (this.leafletMap && this.leafletCustomGeoJsonLayer) {
+        try {
+          var layer = global.L.geoJSON(geojsonObj);
+          var b = layer.getBounds();
+          if (b && b.isValid()) this.leafletMap.fitBounds(b, { padding: [36, 36] });
+        } catch (e) {}
+      }
+      this.showMapNotice('Đã nạp lớp GeoJSON: ' + (fileName || 'custom.geojson'));
+    },
+
+    setGisTool: function (tool) {
+      this.gisTool = tool;
+      this.measureCoords = [];
+      if (this.leafletMeasureLayer) this.leafletMeasureLayer.clearLayers();
+
+      document.querySelectorAll('[data-gis-tool]').forEach(function (btn) {
+        btn.classList.toggle('is-active', btn.getAttribute('data-gis-tool') === tool);
+      });
+
+      var mapEl = document.getElementById('leaflet-map');
+      if (mapEl) {
+        mapEl.classList.toggle('is-measuring', tool !== 'none');
+      }
+
+      var resultEl = document.getElementById('gis-analysis-result');
+      if (!resultEl) return;
+
+      if (tool === 'none') {
+        resultEl.hidden = true;
+        resultEl.innerHTML = '';
+        return;
+      }
+
+      if (this.mode !== 'leaflet') {
+        this.showMapNotice('Công cụ vẽ trực tiếp hoạt động tối ưu trên Bản đồ địa lý (Leaflet).');
+      }
+
+      resultEl.hidden = false;
+      if (tool === 'distance') {
+        resultEl.innerHTML = '<strong>Đo khoảng cách trắc địa:</strong> Nhấp lên bản đồ để chọn các điểm nối tuyến.';
+      } else if (tool === 'area') {
+        resultEl.innerHTML = '<strong>Đo diện tích đa giác:</strong> Nhấp ít nhất 3 điểm trên bản đồ để khép kín vùng.';
+      } else if (tool === 'buffer') {
+        resultEl.innerHTML = '<strong>Phân tích vùng đệm (Buffer):</strong> Nhấp một điểm bất kỳ trên bản đồ hoặc chọn 1 điểm di sản để tìm các điểm lân cận.';
+      }
+    },
+
+    clearGisToolData: function () {
+      this.measureCoords = [];
+      if (this.leafletMeasureLayer) this.leafletMeasureLayer.clearLayers();
+      this.setGisTool('none');
+    },
+
+    renderMeasureOverlay: function () {
+      if (!this.leafletMeasureLayer || typeof global.L === 'undefined' || !global.HeritageGIS) return;
+      this.leafletMeasureLayer.clearLayers();
+      var coords = this.measureCoords;
+      if (!coords.length) return;
+
+      coords.forEach(function (c) {
+        global.L.circleMarker(c, {
+          radius: 5,
+          color: '#1C1917',
+          fillColor: '#FAF6EF',
+          weight: 2,
+          fillOpacity: 1
+        }).addTo(this.leafletMeasureLayer);
+      }, this);
+
+      var resultEl = document.getElementById('gis-analysis-result');
+      if (this.gisTool === 'distance') {
+        if (coords.length >= 2) {
+          global.L.polyline(coords, { color: '#B43B27', weight: 3, dashArray: '6 4' }).addTo(this.leafletMeasureLayer);
+          var len = global.HeritageGIS.polylineLengthMeters(coords);
+          if (resultEl) {
+            resultEl.hidden = false;
+            resultEl.innerHTML =
+              '<strong>Khoảng cách tuyến (' + coords.length + ' điểm):</strong> ' +
+              '<code>' + global.HeritageGIS.formatDistance(len) + '</code> (' + Math.round(len) + ' m)';
+          }
+        }
+      } else if (this.gisTool === 'area') {
+        if (coords.length >= 2) {
+          global.L.polygon(coords, {
+            color: '#1F5E78',
+            weight: 2.5,
+            fillColor: '#1F5E78',
+            fillOpacity: 0.2
+          }).addTo(this.leafletMeasureLayer);
+        }
+        if (coords.length >= 3) {
+          var area = global.HeritageGIS.polygonAreaSqMeters(coords);
+          var perim = global.HeritageGIS.polylineLengthMeters(coords.concat([coords[0]]));
+          if (resultEl) {
+            resultEl.hidden = false;
+            resultEl.innerHTML =
+              '<strong>Diện tích vùng (' + coords.length + ' đỉnh):</strong> ' +
+              '<code>' + global.HeritageGIS.formatArea(area) + '</code> &bull; ' +
+              '<strong>Chu vi:</strong> <code>' + global.HeritageGIS.formatDistance(perim) + '</code>';
+          }
+        }
+      }
+    },
+
+    runBufferQueryAt: function (lat, lng, centerLabel) {
+      if (!global.HeritageGIS) return;
+      var radius = this.bufferRadiusMeters || 5000;
+      if (this.leafletMeasureLayer && typeof global.L !== 'undefined') {
+        this.leafletMeasureLayer.clearLayers();
+        var ring = global.HeritageGIS.createCirclePolygonCoords(lat, lng, radius, 56);
+        global.L.geoJSON(
+          { type: 'Feature', geometry: { type: 'Polygon', coordinates: ring } },
+          { style: { color: '#B43B27', weight: 2, fillColor: '#B43B27', fillOpacity: 0.14 } }
+        ).addTo(this.leafletMeasureLayer);
+        global.L.circleMarker([lat, lng], {
+          radius: 6,
+          color: '#FAF6EF',
+          fillColor: '#B43B27',
+          weight: 2,
+          fillOpacity: 1
+        }).addTo(this.leafletMeasureLayer);
+      }
+
+      var matches = global.HeritageGIS.findPointsWithinRadius(lat, lng, radius, this.getAllPoints());
+      var resultEl = document.getElementById('gis-analysis-result');
+      if (!resultEl) return;
+      resultEl.hidden = false;
+      var title =
+        '<strong>Truy vấn vùng đệm ' + global.HeritageGIS.formatDistance(radius) + '</strong>' +
+        (centerLabel ? ' quanh <em>' + centerLabel + '</em>' : ' tại (' + Number(lat).toFixed(4) + ', ' + Number(lng).toFixed(4) + ')') +
+        ': tìm thấy <strong>' + matches.length + '</strong> điểm di sản.';
+      if (!matches.length) {
+        resultEl.innerHTML = title;
+        return;
+      }
+      var listHtml = matches
+        .map(function (m) {
+          return '<li>' + m.point.name + ' (<code>' + global.HeritageGIS.formatDistance(m.distanceMeters) + '</code>)</li>';
+        })
+        .join('');
+      resultEl.innerHTML = title + '<ul class="gis-buffer-list">' + listHtml + '</ul>';
+    },
+
+    locateUser: function () {
+      var self = this;
+      if (!navigator.geolocation) {
+        this.showMapNotice('Trình duyệt không hỗ trợ định vị GPS (Geolocation).');
+        return;
+      }
+      this.showMapNotice('Đang lấy tọa độ GPS thực địa...');
+      navigator.geolocation.getCurrentPosition(
+        function (pos) {
+          var lat = pos.coords.latitude;
+          var lng = pos.coords.longitude;
+          var acc = Math.round(pos.coords.accuracy || 0);
+          self.updateCoordReadout(lat, lng, 'Vị trí GPS của bạn (±' + acc + ' m)');
+
+          if (self.mode === 'leaflet' && self.leafletMap && self.leafletUserLayer && typeof global.L !== 'undefined') {
+            self.leafletUserLayer.clearLayers();
+            global.L.circle([lat, lng], { radius: acc, color: '#2563EB', weight: 1, fillOpacity: 0.12 }).addTo(self.leafletUserLayer);
+            global.L.circleMarker([lat, lng], {
+              radius: 7,
+              color: '#FAF6EF',
+              fillColor: '#2563EB',
+              weight: 2.5,
+              fillOpacity: 1
+            })
+              .bindPopup('<strong>Vị trí hiện tại của bạn</strong><br>Độ chính xác: ±' + acc + ' m')
+              .addTo(self.leafletUserLayer)
+              .openPopup();
+            self.leafletMap.setView([lat, lng], 13);
+          }
+
+          if (global.HeritageGIS) {
+            var nearest = global.HeritageGIS.findPointsWithinRadius(lat, lng, 200000, self.getAllPoints());
+            if (nearest.length > 0) {
+              self.showMapNotice(
+                'Di sản gần nhất: ' +
+                  nearest[0].point.name +
+                  ' (' +
+                  global.HeritageGIS.formatDistance(nearest[0].distanceMeters) +
+                  ')'
+              );
+            }
+          }
+        },
+        function (err) {
+          self.showMapNotice('Không thể định vị GPS: ' + err.message);
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
     }
   };
 
