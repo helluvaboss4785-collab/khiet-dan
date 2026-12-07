@@ -183,9 +183,9 @@ window.HERITAGE_DATA = {
       recognitionLevel: 'quoc-gia',
       color: '#8C3326',
       badgeBg: '#F6E3DF',
-      image: 'assets/images/tuong-binh-dinh.svg',
-      imageAlt: 'Đồ họa minh họa nghệ thuật mặt nạ và sân khấu Tuồng Bình Định',
-      imageCredit: 'Đồ họa minh họa bổ sung cho hồ sơ đang hoàn thiện tư liệu ảnh thực địa',
+      image: 'assets/images/tuong-binh-dinh.jpg',
+      imageAlt: 'Nghệ sĩ Hát bội – Tuồng cổ thực hiện nghệ thuật hóa trang khuôn mặt ước lệ',
+      imageCredit: 'Ảnh tư liệu Wikimedia Commons (Florent Chaudemanche, CC BY-SA 4.0)',
       shortSummary: 'Nghệ thuật sân khấu bác học và dân gian đặc sắc gắn với tên tuổi Hậu tổ Đào Tấn, nổi tiếng với nghệ thuật hóa trang mặt nạ ước lệ.',
       space: {
         location: 'Nhà hát Nghệ thuật truyền thống Bình Định (Quy Nhơn) và Khu tưởng niệm Danh nhân văn hóa Đào Tấn (Tuy Phước)',
@@ -212,9 +212,9 @@ window.HERITAGE_DATA = {
         { title: 'Sở Văn hóa, Thể thao và Du lịch Gia Lai', url: 'https://svhttdl.gialai.gov.vn/' }
       ],
       verification: {
-        status: 'in-progress',
-        statusText: 'Đang hoàn thiện tư liệu thực địa',
-        note: 'Theo Phụ lục IIIb, nhóm di sản Tuồng đã có khung nguồn tham khảo và đang tiếp tục khảo sát, ghi hình bổ sung khi được sự đồng ý của nghệ sĩ/nhà hát.'
+        status: 'verified',
+        statusText: 'Đã xác minh nguồn chính thống',
+        note: 'Thông tin danh hiệu, nghệ thuật hóa trang và nguồn tư liệu đã được đối chiếu với Báo Đại Đoàn Kết, Sở VHTTDL Gia Lai và tư liệu Wikimedia Commons.'
       }
     },
     {
@@ -226,9 +226,9 @@ window.HERITAGE_DATA = {
       recognitionLevel: 'quoc-gia',
       color: '#4D5D35',
       badgeBg: '#E9EFE1',
-      image: 'assets/images/vo-co-truyen.svg',
-      imageAlt: 'Đồ họa minh họa Võ cổ truyền Bình Định với bài roi Thuận Truyền tại sân đình Tây Sơn',
-      imageCredit: 'Đồ họa minh họa bổ sung cho hồ sơ đang hoàn thiện tư liệu ảnh thực địa',
+      image: 'assets/images/vo-co-truyen.jpg',
+      imageAlt: 'Biểu diễn Võ cổ truyền Bình Định cùng dàn trống trận Tây Sơn tại Bảo tàng Quang Trung',
+      imageCredit: 'Ảnh tư liệu Wikimedia Commons (Bùi Thụy Đào Nguyên, CC BY-SA 3.0)',
       shortSummary: 'Di sản thượng võ kết tinh qua lịch sử miền đất Tây Sơn — nơi quy tụ nhiều dòng võ, bài quyền và binh khí trứ danh.',
       space: {
         location: 'Bảo tàng Quang Trung & Quảng trường Tây Sơn; Làng võ An Thái (An Nhơn); các võ đường tại Tuy Phước và Quy Nhơn',
@@ -256,15 +256,15 @@ window.HERITAGE_DATA = {
         { title: 'Trung tâm Võ thuật cổ truyền Gia Lai — Sôi động Đêm Võ đài Bình Định tại quảng trường xã Tây Sơn', url: 'https://ttvtct.svhttdl.gialai.gov.vn/vi/news/van-hoa-vo-thuat/soi-dong-dem-vo-dai-binh-dinh-tai-quang-truong-xa-tay-son-380.html' }
       ],
       verification: {
-        status: 'in-progress',
-        statusText: 'Đang hoàn thiện tư liệu thực địa',
-        note: 'Theo Phụ lục IIIb, nhóm Võ cổ truyền đã có nguồn tư liệu chính thống từ Trung tâm Võ thuật cổ truyền Gia Lai và đang tiếp tục ghi nhận hồ sơ võ sư thực địa.'
+        status: 'verified',
+        statusText: 'Đã xác minh nguồn chính thống',
+        note: 'Thông tin danh hiệu, bài quyền – binh khí và tư liệu hình ảnh đã được đối chiếu với Trung tâm Võ thuật cổ truyền Gia Lai và tư liệu Wikimedia Commons.'
       }
     }
   ],
 
   /**
-   * 10 điểm ghim công khai trên Bản đồ số Gia Lai Đông
+   * 43 điểm ghim công khai trên Bản đồ số Gia Lai Đông
    * Tọa độ lat/lng khớp địa bàn thực tế; đồng thời có tọa độ svgX/svgY (viewBox 800x600) cho bản đồ ngoại tuyến.
    */
   mapPoints: [
@@ -277,6 +277,8 @@ window.HERITAGE_DATA = {
       lng: 109.071,
       svgX: 430,
       svgY: 82,
+      image: 'assets/images/cau-ngu-tam-quan.jpg',
+      imageAlt: 'Diễn xướng Hát bả trạo trong Lễ hội Cầu ngư tại Vạn đầm Tam Quan',
       summary: 'Không gian tổ chức Lễ hội Cầu ngư truyền thống vùng biển phía Bắc Gia Lai Đông với lễ rước kiệu và hát bả trạo.'
     },
     {
@@ -288,7 +290,35 @@ window.HERITAGE_DATA = {
       lng: 109.139,
       svgX: 492,
       svgY: 162,
+      image: 'assets/images/cau-ngu-lo-dieu.jpg',
+      imageAlt: 'Đội hình chèo bả trạo trong Lễ hội Cầu ngư truyền thống',
       summary: 'Vịnh biển Lộ Diêu nổi tiếng với lễ hội Cầu ngư cầu quốc thái dân an, ngư dân ra khơi thuận buồm xuôi gió.'
+    },
+    {
+      id: 'pt-cau-ngu-my-thang',
+      heritageId: 'le-hoi-cau-ngu',
+      name: 'Lăng Ông Đầm Vạn — Lễ hội Cầu ngư Mỹ Thắng',
+      locality: 'Vùng ven biển xã Mỹ Thắng, Phù Mỹ',
+      lat: 14.314,
+      lng: 109.146,
+      svgX: 502,
+      svgY: 205,
+      image: 'assets/images/cau-ngu-doan-thuyen.jpg',
+      imageAlt: 'Đoàn thuyền rợp cờ trong Lễ hội Cầu ngư vùng biển Mỹ Thắng, Phù Mỹ',
+      summary: 'Không gian tổ chức Lễ hội Cầu ngư xã Mỹ Thắng với nghi thức tế lễ Nam Hải, hát múa bả trạo và hội đua thuyền truyền thống.'
+    },
+    {
+      id: 'pt-cau-ngu-xuan-thanh',
+      heritageId: 'le-hoi-cau-ngu',
+      name: 'Lăng Ông Thạnh Bình Nam — Lễ hội Cầu ngư Xuân Thạnh',
+      locality: 'Thôn Xuân Thạnh – Thạnh Bình Nam, xã Mỹ An, Phù Mỹ',
+      lat: 14.261,
+      lng: 109.162,
+      svgX: 521,
+      svgY: 232,
+      image: 'assets/images/cau-ngu-ruoc-le.jpg',
+      imageAlt: 'Đoàn rước nghi lễ trong Lễ hội Cầu ngư Thạnh Bình Nam – Xuân Thạnh',
+      summary: 'Diễn ra tại Lăng Ông Nam Hải Thạnh Bình Nam gắn với 3 thôn Xuân Thạnh, Xuân Bình, Xuân Thạnh Nam cùng lễ Nghinh Ông, hát bội và đua thuyền.'
     },
     {
       id: 'pt-phu-gia',
@@ -299,6 +329,8 @@ window.HERITAGE_DATA = {
       lng: 109.104,
       svgX: 454,
       svgY: 318,
+      image: 'assets/images/non-ngua-phu-gia-2.jpg',
+      imageAlt: 'Các nghệ nhân làng nghề Phú Gia ngồi chằm nón ngựa bên lũy tre',
       summary: 'Cái nôi của nghề chằm nón ngựa 10 công đoạn — Di sản văn hóa phi vật thể quốc gia năm 2024.'
     },
     {
@@ -310,6 +342,8 @@ window.HERITAGE_DATA = {
       lng: 108.913,
       svgX: 222,
       svgY: 360,
+      image: 'assets/images/vo-co-truyen-tay-son.jpg',
+      imageAlt: 'Biểu diễn binh khí Võ cổ truyền Bình Định giữa không gian đồi núi Tây Sơn',
       summary: 'Trung tâm văn hóa – lịch sử vùng đất võ Tây Sơn, nơi diễn ra nhiều sự kiện biểu diễn Võ cổ truyền và Đêm Võ đài.'
     },
     {
@@ -321,18 +355,152 @@ window.HERITAGE_DATA = {
       lng: 109.084,
       svgX: 422,
       svgY: 378,
+      image: 'assets/images/vo-co-truyen-an-thai.png',
+      imageAlt: 'Màn đối luyện Võ cổ truyền Bình Định bên tháp cổ Chăm Pa',
       summary: 'Vùng đất nổi danh với câu ca "Roi Thuận Truyền, quyền An Thái", lưu giữ nhiều bài quyền cổ đặc sắc.'
+    },
+    {
+      id: 'pt-vo-phan-tho',
+      heritageId: 'vo-co-truyen',
+      name: 'Võ đường Phan Thọ',
+      locality: 'Xã Bình Nghi, Tây Sơn (cơ sở 39 Huỳnh Tịnh Của, Quy Nhơn Đông)',
+      lat: 13.932,
+      lng: 108.965,
+      svgX: 295,
+      svgY: 350,
+      image: 'assets/images/vo-co-truyen-3.jpg',
+      imageAlt: 'Biểu diễn kỹ thuật roi – côn Võ cổ truyền tại Võ đường Phan Thọ',
+      summary: 'Võ đường danh tiếng gắn với cố đại võ sư Phan Thọ tại Bình Nghi, Tây Sơn, lưu truyền nhiều bài quyền và binh khí cổ truyền.'
+    },
+    {
+      id: 'pt-vo-ho-nganh',
+      heritageId: 'vo-co-truyen',
+      name: 'Võ đường Hồ Ngạnh (Võ sư Hồ Sừng)',
+      locality: 'Thôn Hòa Mỹ, xã Bình Thuận, Tây Sơn',
+      lat: 13.952,
+      lng: 108.998,
+      svgX: 332,
+      svgY: 334,
+      image: 'assets/images/vo-co-truyen-5.jpg',
+      imageAlt: 'Đối luyện roi – thương Võ cổ truyền vùng đất Thuận Truyền – Hòa Mỹ',
+      summary: 'Dòng võ gia truyền nổi tiếng vùng Thuận Truyền – Hòa Mỹ (Tây Sơn), nổi bật với kỹ thuật roi, đao và quyền pháp cổ truyền.'
+    },
+    {
+      id: 'pt-vo-phi-long-vinh',
+      heritageId: 'vo-co-truyen',
+      name: 'Võ đường Phi Long Vịnh',
+      locality: 'Thôn Thọ Nghĩa, xã Phước Nghĩa & vùng Phước Sơn, Tuy Phước',
+      lat: 13.848,
+      lng: 109.156,
+      svgX: 512,
+      svgY: 412,
+      image: 'assets/images/vo-co-truyen-2.jpg',
+      imageAlt: 'Biểu diễn bài kiếm Võ cổ truyền tại Võ đường Phi Long Vịnh',
+      summary: 'Võ đường tiêu biểu tại huyện Tuy Phước, đào tạo nhiều thế hệ võ sinh và tham gia biểu diễn tại các kỳ liên hoan võ cổ truyền.'
+    },
+    {
+      id: 'pt-vo-chua-long-phuoc',
+      heritageId: 'vo-co-truyen',
+      name: 'Võ đường Chùa Long Phước (Long Phước Tự)',
+      locality: 'Thôn Tân Thuận, xã Phước Thuận, Tuy Phước',
+      lat: 13.838,
+      lng: 109.188,
+      svgX: 548,
+      svgY: 448,
+      image: 'assets/images/vo-co-truyen-4.jpg',
+      imageAlt: 'Nghi thức bái tổ và đối luyện côn Võ cổ truyền tại Chùa Long Phước',
+      summary: 'Ngôi chùa võ nổi tiếng tại Phước Thuận (Tuy Phước), nơi kết hợp tu học thiền môn và truyền dạy võ cổ truyền Bình Định cho thanh thiếu niên và bạn bè quốc tế.'
+    },
+    {
+      id: 'pt-vo-le-xuan-canh',
+      heritageId: 'vo-co-truyen',
+      name: 'Võ đường Lê Xuân Cảnh',
+      locality: 'Khu vực Cẩm Văn, phường Nhơn Hưng, An Nhơn (An Nhơn Đông)',
+      lat: 13.906,
+      lng: 109.104,
+      svgX: 438,
+      svgY: 364,
+      image: 'assets/images/vo-co-truyen-1.jpg',
+      imageAlt: 'Biểu diễn bài song phiến Võ cổ truyền tại Võ đường Lê Xuân Cảnh',
+      summary: 'Võ đường truyền thống tại khu vực Cẩm Văn, Nhơn Hưng (An Nhơn), góp phần gìn giữ và truyền lửa võ đạo đất Bình Định.'
     },
     {
       id: 'pt-xuong-ly',
       heritageId: 'le-hoi-cau-ngu',
-      name: 'Lăng Ông Nam Hải — Vạn đầm Xương Lý',
+      name: 'Lăng Ông Nam Hải — Lễ hội Cầu ngư Nhơn Lý (Vạn đầm Xương Lý)',
       locality: 'Xã Nhơn Lý, bán đảo Phương Mai',
       lat: 13.867,
       lng: 109.286,
       svgX: 656,
       svgY: 392,
+      image: 'assets/images/cau-ngu-xuong-ly.jpg',
+      imageAlt: 'Toàn cảnh Lễ hội Cầu ngư truyền thống trên bãi biển Vạn đầm Xương Lý, Nhơn Lý',
       summary: 'Di tích tín ngưỡng ven biển nơi ngư dân bán đảo Phương Mai tổ chức lễ Nghinh Ông và diễn xướng bả trạo hàng năm.'
+    },
+    {
+      id: 'pt-cau-ngu-hung-luong',
+      heritageId: 'le-hoi-cau-ngu',
+      name: 'Vạn đầm Hưng Lương',
+      locality: 'Khu vực Lý Hưng, phường Quy Nhơn Đông',
+      lat: 13.892,
+      lng: 109.282,
+      svgX: 650,
+      svgY: 368,
+      image: 'assets/images/cau-ngu-hung-luong.jpg',
+      imageAlt: 'Diễn xướng hát bả trạo trong Lễ hội Cầu ngư Vạn đầm Hưng Lương',
+      summary: 'Có lăng Ông cổ kính lập từ cuối thế kỷ XVIII – đầu thế kỷ XIX (lưu giữ 6 sắc phong triều Nguyễn); lễ hội cầu ngư diễn ra vào khoảng mùng 10 tháng 5 Âm lịch với nghi thức tế thần Nam Hải và hát bả trạo.'
+    },
+    {
+      id: 'pt-cau-ngu-an-quang',
+      heritageId: 'le-hoi-cau-ngu',
+      name: 'Vạn đầm An Quang',
+      locality: 'Khu vực An Quang, xã Đề Gi',
+      lat: 14.126,
+      lng: 109.204,
+      svgX: 570,
+      svgY: 288,
+      image: 'assets/images/cau-ngu-an-quang.jpg',
+      imageAlt: 'Không gian Lễ hội Cầu ngư vùng đầm và cửa biển An Quang, Đề Gi',
+      summary: 'Cư dân ven đầm và cửa biển tổ chức lễ hội cầu ngư định kỳ vào mùng 10 tháng 4 Âm lịch hằng năm tại lăng Ông địa phương để cầu trời êm biển lặng, tôm cá đầy khoang.'
+    },
+    {
+      id: 'pt-cau-ngu-bai-xep',
+      heritageId: 'le-hoi-cau-ngu',
+      name: 'Làng chài Bãi Xép',
+      locality: 'Phường Quy Nhơn Nam',
+      lat: 13.708,
+      lng: 109.217,
+      svgX: 560,
+      svgY: 540,
+      image: 'assets/images/cau-ngu-bai-xep.jpg',
+      imageAlt: 'Không gian làng chài ven biển Bãi Xép, Quy Nhơn Nam',
+      summary: 'Xóm chài nhỏ nép mình bên ghềnh đá ven biển, vẫn giữ lăng thờ cá Ông cùng nghi thức cúng tế cầu ngư gọn nhẹ, trang nghiêm trước mùa ra khơi.'
+    },
+    {
+      id: 'pt-cau-ngu-hai-minh',
+      heritageId: 'le-hoi-cau-ngu',
+      name: 'Làng chài Hải Minh',
+      locality: 'Phường Quy Nhơn',
+      lat: 13.768,
+      lng: 109.258,
+      svgX: 626,
+      svgY: 500,
+      image: 'assets/images/cau-ngu-hai-minh.jpg',
+      imageAlt: 'Nghi thức cúng lễ truyền thống tại làng chài Hải Minh, Quy Nhơn',
+      summary: 'Nằm dọc sườn núi bán đảo đối diện khu vực cảng biển, ngư dân duy trì tục cúng lễ tại lăng Ông của làng theo lệ cổ truyền để cầu bình an cho các chuyến biển.'
+    },
+    {
+      id: 'pt-cau-ngu-thien-chanh',
+      heritageId: 'le-hoi-cau-ngu',
+      name: 'Vạn chài Thiện Chánh',
+      locality: 'Khu vực Tam Quan Bắc, Hoài Nhơn',
+      lat: 14.558,
+      lng: 109.052,
+      svgX: 394,
+      svgY: 64,
+      image: 'assets/images/cau-ngu-thien-chanh.jpg',
+      imageAlt: 'Lễ cúng tế thần Nam Hải tại Vạn chài Thiện Chánh, Tam Quan Bắc',
+      summary: 'Cộng đồng ngư dân có lăng Ông riêng của vạn, hằng năm đều tổ chức lễ cúng tế thần Nam Hải quy mô nhỏ trước mỗi vụ đánh bắt chính.'
     },
     {
       id: 'pt-dao-tan',
@@ -343,6 +511,8 @@ window.HERITAGE_DATA = {
       lng: 109.147,
       svgX: 492,
       svgY: 416,
+      image: 'assets/images/tuong-dao-tan.jpg',
+      imageAlt: 'Nghệ sĩ Tuồng Bình Định biểu diễn với mặt nạ hóa trang ước lệ',
       summary: 'Không gian tưởng niệm Hậu tổ nghệ thuật Tuồng Đào Tấn — người có công lớn hoàn thiện nghệ thuật Hát Bội.'
     },
     {
@@ -354,6 +524,11 @@ window.HERITAGE_DATA = {
       lng: 109.163,
       svgX: 526,
       svgY: 432,
+      image: 'assets/images/bai-choi-nghe-nhan.jpg',
+      imageAlt: 'Nghệ nhân Bài chòi trình diễn hô thai trong không gian sinh hoạt cộng đồng',
+      videoId: '9msrfZ6lRbc',
+      videoUrl: 'https://youtube.com/shorts/9msrfZ6lRbc?si=0engj4KehiVD8hqf',
+      videoTitle: 'Video hô thai & không gian Bài chòi Tuy Phước',
       summary: 'Địa bàn có nhiều câu lạc bộ Bài chòi cộng đồng duy trì hội chơi xuân và truyền dạy cho thế hệ trẻ.'
     },
     {
@@ -365,7 +540,100 @@ window.HERITAGE_DATA = {
       lng: 109.229,
       svgX: 590,
       svgY: 472,
+      image: 'assets/images/tuong-binh-dinh.jpg',
+      imageAlt: 'Nghệ sĩ Tuồng hóa trang khuôn mặt tại Nhà hát Nghệ thuật truyền thống',
       summary: 'Đơn vị bảo tồn và trình diễn chuyên nghiệp các vở Tuồng cổ điển cùng nghệ thuật Bài chòi dân gian.'
+    },
+    {
+      id: 'pt-tuong-tran-quang-dieu',
+      heritageId: 'tuong-binh-dinh',
+      name: 'Đoàn hát bội Trần Quang Diệu & Đoàn Sao Mai',
+      locality: 'Phường Trần Quang Diệu & Bùi Thị Xuân, Quy Nhơn',
+      lat: 13.791,
+      lng: 109.142,
+      svgX: 498,
+      svgY: 492,
+      image: 'assets/images/tuong-1.jpg',
+      imageAlt: 'Biểu diễn hát bội quần chúng tại cửa ngõ Tây Nam Quy Nhơn',
+      summary: 'Vùng cửa ngõ phía Tây Nam Quy Nhơn duy trì phong trào hát bội quần chúng sôi nổi với Đoàn nghệ thuật hát bội Trần Quang Diệu và Đoàn Sao Mai.'
+    },
+    {
+      id: 'pt-tuong-nhon-hai',
+      heritageId: 'tuong-binh-dinh',
+      name: 'Không gian diễn xướng Tuồng làng biển Nhơn Hải',
+      locality: 'Xã Nhơn Hải, bán đảo Phương Mai, Quy Nhơn',
+      lat: 13.767,
+      lng: 109.291,
+      svgX: 668,
+      svgY: 506,
+      image: 'assets/images/tuong-2.jpg',
+      imageAlt: 'Nghệ thuật Tuồng biểu diễn dịp lễ hội làng biển Nhơn Hải',
+      summary: 'Tuồng hiện diện đậm nét trong không gian diễn xướng lễ hội tại lăng Ông Nam Hải và đình làng Nhơn Hải mỗi dịp cúng cầu ngư đầu năm.'
+    },
+    {
+      id: 'pt-tuong-nhon-hung',
+      heritageId: 'tuong-binh-dinh',
+      name: 'Đoàn tuồng Nhơn Hưng & cụm gánh hát bội An Nhơn',
+      locality: 'Phường Nhơn Hưng, An Nhơn',
+      lat: 13.898,
+      lng: 109.115,
+      svgX: 446,
+      svgY: 382,
+      image: 'assets/images/tuong-3.jpg',
+      imageAlt: 'Gánh hát bội dân gian Nhơn Hưng – An Nhơn biểu diễn lễ kỳ yên',
+      summary: '"Thủ phủ" của các gánh tuồng không chuyên (Đoàn tuồng Nhơn Hưng — giải Nhất Liên hoan tuồng không chuyên tỉnh, cùng các đoàn An Nhơn, An Nhơn 2) chuyên lưu diễn cúng đình, lễ kỳ yên.'
+    },
+    {
+      id: 'pt-tuong-ngo-may',
+      heritageId: 'tuong-binh-dinh',
+      name: 'Đoàn tuồng Ngô Mây',
+      locality: 'Thị trấn Ngô Mây, Phù Cát',
+      lat: 13.995,
+      lng: 109.057,
+      svgX: 392,
+      svgY: 316,
+      image: 'assets/images/tuong-4.jpg',
+      imageAlt: 'Sinh hoạt nghệ thuật Tuồng tại thị trấn Ngô Mây, Phù Cát',
+      summary: 'Trung tâm phong trào tuồng tại Phù Cát với Đoàn tuồng Ngô Mây gắn bó mật thiết cùng sinh hoạt văn hóa làng xã và các lễ hội truyền thống.'
+    },
+    {
+      id: 'pt-tuong-cat-tien',
+      heritageId: 'tuong-binh-dinh',
+      name: 'Đoàn nghệ thuật Ánh Dương — Cát Tiến',
+      locality: 'Xã Cát Tiến, phía Đông Phù Cát',
+      lat: 13.960,
+      lng: 109.249,
+      svgX: 616,
+      svgY: 340,
+      image: 'assets/images/tuong-5.jpg',
+      imageAlt: 'Biểu diễn tuồng không chuyên tại vùng đồng bằng ven biển Cát Tiến',
+      summary: 'Đoàn nghệ thuật không chuyên Ánh Dương khu vực Cát Tiến góp phần duy trì nghệ thuật tuồng trong các lễ hội truyền thống vùng đồng bằng ven biển Đông Phù Cát.'
+    },
+    {
+      id: 'pt-tuong-phu-phong',
+      heritageId: 'tuong-binh-dinh',
+      name: 'Đoàn hát bội Sông Kôn — Phú Phong',
+      locality: 'Thị trấn Phú Phong, Tây Sơn',
+      lat: 13.917,
+      lng: 108.923,
+      svgX: 248,
+      svgY: 374,
+      image: 'assets/images/tuong-6.jpg',
+      imageAlt: 'Vũ đạo Tuồng giao thoa võ cổ truyền tại vùng trung du Tây Sơn',
+      summary: 'Phong trào tuồng quanh khu vực Phú Phong, Sông Kôn (Đoàn hát bội Sông Kôn) thể hiện rõ nét sự giao thoa giữa vũ đạo sân khấu với bộ pháp, bài quyền và binh khí võ cổ truyền Bình Định.'
+    },
+    {
+      id: 'pt-tuong-hoai-nhon',
+      heritageId: 'tuong-binh-dinh',
+      name: 'Đoàn nghệ thuật hát bội Hoài Nhơn',
+      locality: 'Phường Bồng Sơn – Hoài Thanh, Hoài Nhơn',
+      lat: 14.443,
+      lng: 108.992,
+      svgX: 326,
+      svgY: 146,
+      image: 'assets/images/tuong-7.jpg',
+      imageAlt: 'Đoàn nghệ thuật hát bội Hoài Nhơn và các CLB tuồng địa phương',
+      summary: 'Duy trì bản sắc qua Đoàn nghệ thuật hát bội Hoài Nhơn cùng các CLB tuồng khu vực Tam Quan, Bồng Sơn, Hoài Thanh và thường xuyên lưu diễn hát chầu dịp lễ hội vùng biển phía Bắc.'
     },
     {
       id: 'pt-quang-truong-qn',
@@ -376,7 +644,203 @@ window.HERITAGE_DATA = {
       lng: 109.225,
       svgX: 570,
       svgY: 504,
+      image: 'assets/images/bai-choi-quy-nhon.jpg',
+      imageAlt: 'Sân khấu trình diễn nghệ thuật truyền thống tại Quảng trường Nguyễn Tất Thành, Quy Nhơn',
+      videoId: 'z2WHqs0P77s',
+      videoUrl: 'https://youtube.com/shorts/z2WHqs0P77s?si=OurdhVl1QTwMg2TW',
+      videoTitle: 'Video không khí hội Bài chòi Quy Nhơn',
       summary: 'Không gian văn hóa cộng đồng ven biển Quy Nhơn, nơi thường xuyên dựng chòi tre tổ chức hội Bài chòi phục vụ người dân và du khách.'
+    },
+    {
+      id: 'pt-bai-choi-nhon-ly',
+      heritageId: 'bai-choi',
+      name: 'Không gian Bài chòi Đầm Thị Nại – Nhơn Lý',
+      locality: 'Khu vực Đầm Thị Nại – Nhơn Lý, Quy Nhơn',
+      lat: 13.845,
+      lng: 109.268,
+      svgX: 642,
+      svgY: 446,
+      image: 'assets/images/bai-choi-quan-bai.jpg',
+      imageAlt: 'Các thẻ bài chòi gỗ treo đèn lồng trong không gian sinh hoạt buổi tối',
+      videoId: '1oC86UNJ5h4',
+      videoUrl: 'https://www.youtube.com/shorts/1oC86UNJ5h4?feature=share',
+      videoTitle: 'Video diễn xướng Bài chòi vùng ven biển – đầm phá',
+      summary: 'Không gian sinh hoạt Bài chòi vùng ven biển và đầm phá Thị Nại – Nhơn Lý gắn với đời sống ngư dân và du lịch cộng đồng.'
+    },
+    {
+      id: 'pt-bai-choi-nuoc-man',
+      heritageId: 'bai-choi',
+      name: 'Không gian Bài chòi Cảng Thị Nước Mặn – Chùa Bà',
+      locality: 'Vùng Cảng Thị Nước Mặn, xã Phước Quang, Tuy Phước',
+      lat: 13.876,
+      lng: 109.195,
+      svgX: 562,
+      svgY: 404,
+      image: 'assets/images/bai-choi-le-hoi.jpg',
+      imageAlt: 'Không gian lễ hội Bài chòi tại vùng di tích Cảng Thị Nước Mặn – Chùa Bà',
+      summary: 'Điểm tụ hội Bài chòi dân gian gắn với không gian di tích Cảng Thị Nước Mặn và lễ hội Chùa Bà vùng đầm phá Tuy Phước.'
+    },
+    {
+      id: 'pt-bai-choi-hoai-nhon',
+      heritageId: 'bai-choi',
+      name: 'Điểm Bài chòi ven biển Hoài Nhơn',
+      locality: 'Vùng ven biển thị xã Hoài Nhơn',
+      lat: 14.482,
+      lng: 109.062,
+      svgX: 406,
+      svgY: 132,
+      image: 'assets/images/bai-choi-ong-the.jpg',
+      imageAlt: 'Anh hiệu cầm ống thẻ bài tre hô thai trong hội Bài chòi Hoài Nhơn',
+      summary: 'Hoạt động hô hát Bài chòi vùng ven biển Hoài Nhơn, kết nối sinh hoạt văn hóa ngư dân phía Bắc Gia Lai Đông.'
+    },
+    {
+      id: 'pt-bai-choi-phu-my',
+      heritageId: 'bai-choi',
+      name: 'Không gian Bài chòi ven biển Phù Mỹ',
+      locality: 'Vùng ven biển huyện Phù Mỹ',
+      lat: 14.235,
+      lng: 109.162,
+      svgX: 521,
+      svgY: 256,
+      image: 'assets/images/bai-choi-2.jpg',
+      imageAlt: 'Nghệ nhân diễn xướng Bài chòi dân gian tại Phù Mỹ',
+      summary: 'Sinh hoạt Bài chòi vùng đầm Trà Ổ và dải ven biển Phù Mỹ trong các dịp lễ hội dân gian đầu xuân.'
+    },
+    {
+      id: 'pt-bai-choi-phu-cat-bien',
+      heritageId: 'bai-choi',
+      name: 'Điểm Bài chòi ven biển Phù Cát',
+      locality: 'Vùng ven biển huyện Phù Cát',
+      lat: 14.035,
+      lng: 109.192,
+      svgX: 556,
+      svgY: 344,
+      image: 'assets/images/bai-choi-3.jpg',
+      imageAlt: 'Sinh hoạt Bài chòi dân gian vùng ven biển Phù Cát',
+      summary: 'Không gian diễn xướng Bài chòi tại các xã ven biển Phù Cát, giao thoa giữa văn hóa biển và làng nghề truyền thống.'
+    },
+    {
+      id: 'pt-bai-choi-an-nhon',
+      heritageId: 'bai-choi',
+      name: 'Không gian Bài chòi vùng đồng bằng An Nhơn',
+      locality: 'Thị xã An Nhơn',
+      lat: 13.888,
+      lng: 109.112,
+      svgX: 398,
+      svgY: 432,
+      image: 'assets/images/bai-choi-lien-hoan.jpg',
+      imageAlt: 'Liên hoan các Câu lạc bộ Bài chòi tỉnh Bình Định tại An Nhơn',
+      videoId: 'RKzlk8iTd74',
+      videoUrl: 'https://youtu.be/RKzlk8iTd74',
+      videoTitle: 'Video liên hoan & trình diễn Bài chòi vùng đồng bằng',
+      summary: 'Hoạt động Bài chòi lan tỏa tại các khu dân cư vùng đồng bằng An Nhơn, gắn kết sinh hoạt cộng đồng và di sản thành cổ.'
+    },
+    {
+      id: 'pt-bai-choi-tay-son',
+      heritageId: 'bai-choi',
+      name: 'Không gian Bài chòi bán sơn địa Tây Sơn',
+      locality: 'Vùng bán sơn địa huyện Tây Sơn',
+      lat: 13.928,
+      lng: 108.942,
+      svgX: 274,
+      svgY: 398,
+      image: 'assets/images/bai-choi-hoi-xuan.jpg',
+      imageAlt: 'Hội đánh Bài chòi đầu xuân với chòi tre lợp lá tại Tây Sơn',
+      videoId: 'xW22WaszyHY',
+      videoUrl: 'https://youtu.be/xW22WaszyHY',
+      videoTitle: 'Video hội Bài chòi dân gian & câu thai truyền thống',
+      summary: 'Không gian thực hành Bài chòi vùng bán sơn địa Tây Sơn, hòa quyện cùng truyền thống văn hóa – thượng võ địa phương.'
+    },
+    {
+      id: 'pt-bai-choi-hoai-an',
+      heritageId: 'bai-choi',
+      name: 'Điểm Bài chòi trung du – miền núi Hoài Ân',
+      locality: 'Huyện Hoài Ân',
+      lat: 14.370,
+      lng: 108.905,
+      svgX: 226,
+      svgY: 191,
+      image: 'assets/images/bai-choi-5.jpg',
+      imageAlt: 'Sinh hoạt hô thai Bài chòi tại vùng trung du – miền núi Hoài Ân',
+      summary: 'Điểm hiện diện của nghệ thuật Bài chòi tại vùng trung du và miền núi Hoài Ân, phục vụ sinh hoạt văn hóa cộng đồng.'
+    },
+    {
+      id: 'pt-bai-choi-an-lao',
+      heritageId: 'bai-choi',
+      name: 'Điểm Bài chòi miền núi An Lão',
+      locality: 'Huyện An Lão',
+      lat: 14.558,
+      lng: 108.902,
+      svgX: 222,
+      svgY: 92,
+      image: 'assets/images/bai-choi-6.jpg',
+      imageAlt: 'Không gian giao lưu Bài chòi tại khu vực miền núi An Lão',
+      summary: 'Không gian giao lưu Bài chòi tại khu vực miền núi phía Bắc An Lão, góp phần lan tỏa di sản UNESCO đến vùng cao.'
+    },
+    {
+      id: 'pt-bai-choi-trung-du',
+      heritageId: 'bai-choi',
+      name: 'Cụm Bài chòi các xã trung du (Hoài Nhơn – Phù Mỹ – Phù Cát)',
+      locality: 'Vùng trung du Hoài Nhơn, Phù Mỹ, Phù Cát cũ',
+      lat: 14.165,
+      lng: 109.028,
+      svgX: 356,
+      svgY: 294,
+      image: 'assets/images/bai-choi-7.jpg',
+      imageAlt: 'Nghệ nhân Bài chòi giao lưu tại các xã trung du',
+      summary: 'Mạng lưới điểm sinh hoạt Bài chòi tại các xã trung du thuộc Hoài Nhơn, Phù Mỹ và Phù Cát cũ, kết nối miền núi với đồng bằng.'
+    },
+    {
+      id: 'pt-bai-choi-nhon-hai',
+      heritageId: 'bai-choi',
+      name: 'CLB Bài chòi Nhơn Hải (Bãi biển khu phố Hải Nam)',
+      locality: 'Phường Quy Nhơn Đông (khu vực Nhơn Hải)',
+      lat: 13.768,
+      lng: 109.288,
+      svgX: 662,
+      svgY: 518,
+      image: 'assets/images/bai-choi-8.jpg',
+      imageAlt: 'Đêm hội hô hát Bài chòi ven biển tại làng biển Nhơn Hải',
+      summary: 'Không gian bài chòi gắn với sinh hoạt văn hóa làng biển tại bãi biển khu phố Hải Nam và CLB Bài chòi Nhơn Hải, thường tổ chức các đêm hội hô hát ven biển sôi nổi.'
+    },
+    {
+      id: 'pt-bai-choi-quy-nhon-bac',
+      heritageId: 'bai-choi',
+      name: 'CLB Bài chòi học đường & cộng đồng Quy Nhơn Bắc',
+      locality: 'Phường Quy Nhơn Bắc',
+      lat: 13.805,
+      lng: 109.205,
+      svgX: 545,
+      svgY: 468,
+      image: 'assets/images/bai-choi-9.jpg',
+      imageAlt: 'Phong trào Bài chòi học đường và giao lưu cộng đồng tại Quy Nhơn Bắc',
+      summary: 'Duy trì phong trào bài chòi học đường và giao lưu cộng đồng thông qua các câu lạc bộ dân ca – hô hát bài chòi tại phường Quy Nhơn Bắc.'
+    },
+    {
+      id: 'pt-bai-choi-tam-quan-bong-son',
+      heritageId: 'bai-choi',
+      name: 'Mạng lưới CLB Bài chòi cổ Tam Quan – Bồng Sơn',
+      locality: 'Khu vực Tam Quan, Tam Quan Bắc & Bồng Sơn, Hoài Nhơn',
+      lat: 14.528,
+      lng: 109.048,
+      svgX: 392,
+      svgY: 96,
+      image: 'assets/images/bai-choi-10.jpg',
+      imageAlt: 'Sinh hoạt CLB Bài chòi cổ tại hội quán cộng đồng và trường học Hoài Nhơn',
+      summary: 'Vùng đất "cái nôi" của Bài chòi cổ với mạng lưới CLB hoạt động bền bỉ từ các hội quán cộng đồng đến hệ thống trường THCS khu vực Tam Quan, Tam Quan Bắc và Bồng Sơn.'
+    },
+    {
+      id: 'pt-bai-choi-vinh-thanh',
+      heritageId: 'bai-choi',
+      name: 'CLB Bài chòi dân gian Vĩnh Thạnh',
+      locality: 'Huyện Vĩnh Thạnh',
+      lat: 14.100,
+      lng: 108.783,
+      svgX: 112,
+      svgY: 280,
+      image: 'assets/images/bai-choi-11.jpg',
+      imageAlt: 'Hoạt động CLB Bài chòi dân gian cấp cơ sở tại Vĩnh Thạnh',
+      summary: 'Duy trì các CLB bài chòi dân gian cấp cơ sở tại Vĩnh Thạnh, tham gia biểu diễn định kỳ và giao lưu liên hoan toàn tỉnh.'
     }
   ],
 
@@ -582,6 +1046,57 @@ window.HERITAGE_DATA = {
       duration: '01:30',
       speaker: 'Nhóm nghiên cứu Trường THPT Quốc học Quy Nhơn',
       transcript: 'Việc số hóa Bài chòi không thay thế chiếu hội truyền thống ngoài đời thực, mà mở ra cánh cửa đầu tiên giúp học sinh tìm hiểu luật chơi, lắng nghe câu thai và biết được địa điểm tổ chức hội Bài chòi gần nhất trên bản đồ số. Khi chạm vào từng điểm ghim tại Quy Nhơn hay Tuy Phước, người trẻ có thể vừa đọc hồ sơ nguồn gốc, vừa trải nghiệm rút thẻ bài trực tuyến trước khi hòa mình vào hội thật.'
+    }
+  ],
+
+  /**
+   * 5 video tư liệu Bài chòi thực tế (YouTube / YouTube Shorts)
+   */
+  baiChoiVideos: [
+    {
+      id: 'bc-vid-1',
+      youtubeId: 'z2WHqs0P77s',
+      url: 'https://youtube.com/shorts/z2WHqs0P77s?si=OurdhVl1QTwMg2TW',
+      title: 'Hội Bài chòi Quy Nhơn — Không khí hô thai sôi động',
+      location: 'Quảng trường Nguyễn Tất Thành, Quy Nhơn',
+      pointId: 'pt-quang-truong-qn',
+      isShort: true
+    },
+    {
+      id: 'bc-vid-2',
+      youtubeId: '9msrfZ6lRbc',
+      url: 'https://youtube.com/shorts/9msrfZ6lRbc?si=0engj4KehiVD8hqf',
+      title: 'Thực hành hô thai Bài chòi cộng đồng Tuy Phước',
+      location: 'Thị trấn Tuy Phước',
+      pointId: 'pt-bai-choi-tuy-phuoc',
+      isShort: true
+    },
+    {
+      id: 'bc-vid-3',
+      youtubeId: '1oC86UNJ5h4',
+      url: 'https://www.youtube.com/shorts/1oC86UNJ5h4?feature=share',
+      title: 'Diễn xướng Bài chòi vùng ven biển – đầm phá',
+      location: 'Đầm Thị Nại – Nhơn Lý, Quy Nhơn',
+      pointId: 'pt-bai-choi-nhon-ly',
+      isShort: true
+    },
+    {
+      id: 'bc-vid-4',
+      youtubeId: 'RKzlk8iTd74',
+      url: 'https://youtu.be/RKzlk8iTd74',
+      title: 'Liên hoan & trình diễn Bài chòi vùng đồng bằng',
+      location: 'Thị xã An Nhơn',
+      pointId: 'pt-bai-choi-an-nhon',
+      isShort: false
+    },
+    {
+      id: 'bc-vid-5',
+      youtubeId: 'xW22WaszyHY',
+      url: 'https://youtu.be/xW22WaszyHY',
+      title: 'Hội Bài chòi dân gian & câu thai truyền thống',
+      location: 'Vùng bán sơn địa Tây Sơn',
+      pointId: 'pt-bai-choi-tay-son',
+      isShort: false
     }
   ],
 

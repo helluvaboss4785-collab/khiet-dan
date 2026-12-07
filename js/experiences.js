@@ -15,6 +15,7 @@
     craftStepIdx: 0,
     cauNguChapterIdx: 0,
     tuongMaskIdx: 0,
+    baiChoiVideoIdx: 0,
     voFilter: 'all',
     voSelectedIdx: 0,
 
@@ -302,6 +303,41 @@
       var self = this;
       var pods = global.HERITAGE_DATA.baiChoiPodcasts;
       var activePod = pods[this.podcast.activeIdx];
+      var videos = global.HERITAGE_DATA.baiChoiVideos || [];
+      var activeVid = videos[this.baiChoiVideoIdx] || videos[0] || null;
+      var videoSectionHtml = '';
+      if (activeVid) {
+        var vidPillsHtml = videos
+          .map(function (v, idx) {
+            return (
+              '<button type="button" class="video-pill' +
+              (idx === self.baiChoiVideoIdx ? ' is-active' : '') +
+              '" data-bc-vid="' +
+              idx +
+              '">' +
+              (idx + 1) +
+              '. ' +
+              v.location +
+              '</button>'
+            );
+          })
+          .join('');
+        videoSectionHtml =
+          '  <div class="baichoi-video-section">' +
+          '    <div class="dossier-video-head">' +
+          '      <div>' +
+          '        <h4>Video tư liệu Bài chòi thực tế (5 địa bàn)</h4>' +
+          '        <p class="game-sub">Chọn từng địa điểm để xem không khí hô thai, dựng chòi và diễn xướng Bài chòi ngoài đời thực.</p>' +
+          '      </div>' +
+          '      <a class="btn-mini" href="' + activeVid.url + '" target="_blank" rel="noopener noreferrer">Mở trên YouTube ↗</a>' +
+          '    </div>' +
+          '    <div class="video-pill-row">' + vidPillsHtml + '</div>' +
+          '    <div class="video-embed-frame">' +
+          '      <iframe src="https://www.youtube.com/embed/' + activeVid.youtubeId + '?rel=0" title="' + activeVid.title + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>' +
+          '    </div>' +
+          '    <p class="video-caption">' + activeVid.title + ' — ' + activeVid.location + '</p>' +
+          '  </div>';
+      }
 
       var bambooHtml = this.game.selectedCards
         .map(function (c) {
@@ -449,6 +485,7 @@
         '      </div>' +
         '    </div>' +
         '  </div>' +
+        videoSectionHtml +
         '</div>';
 
       var drawBtn = document.getElementById('bc-draw-btn');
@@ -485,6 +522,12 @@
       var btnQ = document.getElementById('exp-bc-qr');
       if (btnD) btnD.addEventListener('click', function () { self.onOpenDetail('bai-choi'); });
       if (btnQ) btnQ.addEventListener('click', function () { self.onOpenQR('bai-choi'); });
+      panel.querySelectorAll('[data-bc-vid]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          self.baiChoiVideoIdx = parseInt(this.getAttribute('data-bc-vid'), 10);
+          self.renderBaiChoi(panel);
+        });
+      });
     },
 
     startPodcast: function () {

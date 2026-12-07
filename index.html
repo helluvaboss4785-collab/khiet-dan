@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Gia Lai Đông: Bản đồ số Di sản Văn hóa Phi vật thể</title>
-  <meta name="description" content="Sản phẩm số dự án KHKT 2026–2027 (THPT Quốc học Quy Nhơn): bản đồ tương tác 10 điểm di sản, hồ sơ 7 trường, trải nghiệm Bài chòi, Nón ngựa Phú Gia, Lễ hội Cầu ngư, Tuồng và Võ cổ truyền.">
+  <meta name="description" content="Sản phẩm số dự án KHKT 2026–2027 (THPT Quốc học Quy Nhơn): bản đồ tương tác 43 điểm di sản, hồ sơ 7 trường, trải nghiệm Bài chòi, Nón ngựa Phú Gia, Lễ hội Cầu ngư, Tuồng và Võ cổ truyền.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gia Lai Đông: Bản đồ số Di sản Văn hóa Phi vật thể">
-  <meta property="og:description" content="Bản đồ tương tác 10 điểm ghim, hồ sơ 7 trường và 5 mô-đun trải nghiệm di sản phi vật thể Gia Lai Đông.">
+  <meta property="og:description" content="Bản đồ tương tác 43 điểm ghim, hồ sơ 7 trường và 5 mô-đun trải nghiệm di sản phi vật thể Gia Lai Đông.">
   <meta property="og:image" content="share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
   <link rel="stylesheet" href="assets/layout/layout.css">
   <link rel="stylesheet" href="assets/icons/icon.css">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=20261207">
 
   <style>
   :root {
@@ -123,7 +123,7 @@
                 <span>4 nhóm thí điểm &amp; 5 loại hình</span>
               </div>
               <div class="hero-fact-card">
-                <strong>10 Điểm ghim</strong>
+                <strong>43 Điểm ghim</strong>
                 <span>Tọa độ công khai đã đối chiếu</span>
               </div>
               <div class="hero-fact-card">
@@ -143,7 +143,15 @@
             <div class="hero-showcase-card">
               <span class="hero-card-tag">Hồ sơ chuẩn hóa 7 trường</span>
               <strong>Nghệ thuật Bài chòi • UNESCO</strong>
-              <small>Hô thai tương tác, podcast &amp; 10 điểm ghim thực địa</small>
+              <small>Hô thai tương tác, podcast &amp; 43 điểm ghim thực địa</small>
+            </div>
+            <div class="hero-qr-card" aria-label="Mã QR truy cập trang web">
+              <canvas id="hero-site-qr" width="88" height="88" aria-label="Mã QR trang web Gia Lai Đông"></canvas>
+              <div class="hero-qr-meta">
+                <strong>Quét QR vào web</strong>
+                <small>Mở nhanh trên điện thoại</small>
+                <button type="button" class="hero-qr-dl" id="hero-site-qr-dl">⬇ Tải QR</button>
+              </div>
             </div>
           </div>
         </div>
@@ -154,7 +162,7 @@
     <section class="section" id="ban-do-so" style="--h: 1; --hm: 2" aria-labelledby="map-h">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="map-h">Bản đồ số tương tác 10 điểm di sản. <span class="muted">Hỗ trợ địa lý trực tuyến và đồ họa ngoại tuyến.</span></h2>
+          <h2 id="map-h">Bản đồ số tương tác 43 điểm di sản. <span class="muted">Hỗ trợ địa lý trực tuyến và đồ họa ngoại tuyến.</span></h2>
           <p class="lead">Lọc theo nhóm di sản, cấp ghi danh hoặc trạng thái xác minh; chọn điểm ghim để mở hồ sơ 7 trường hoặc tạo mã QR.</p>
         </div>
 
@@ -270,7 +278,7 @@
             <div class="map-sidebar-head">
               <strong>Điểm di sản trên bản đồ</strong>
               <div class="map-sidebar-meta">
-                <span id="map-point-count">10 / 10 điểm</span>
+                <span id="map-point-count">43 / 43 điểm</span>
                 <button type="button" class="btn-mini" id="btn-fit-markers" title="Thu phóng vừa toàn bộ điểm đang hiển thị">Toàn vùng</button>
               </div>
             </div>
@@ -422,6 +430,28 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="survey-h">Phiếu Đánh giá Sản phẩm. <span class="muted">Ghi nhận phản hồi cộng đồng theo 6 tiêu chí.</span></h2>
+        </div>
+
+        <div class="survey-box community-prompt-box" aria-label="Câu hỏi tương tác cộng đồng">
+          <form id="community-prompt-form">
+            <div class="community-prompt-grid">
+              <div class="field-group">
+                <label for="community-missing-places">1. Trên bản đồ trên có những điểm nào mà bạn đã từng đi qua mà chưa được nhắc đến? Hãy cho chúng tôi cùng biết để làm giàu di sản Gia Lai Đông.</label>
+                <textarea id="community-missing-places" rows="3" placeholder="Ví dụ: Đình làng, lễ hội địa phương, làng nghề hoặc điểm di sản bạn từng ghé thăm..."></textarea>
+                <p id="community-missing-hint" class="community-dup-hint" hidden></p>
+              </div>
+              <div class="field-group">
+                <label for="community-tet-plans">2. Tết này bạn muốn đến những nơi nào trong các địa điểm trên bản đồ? Hãy cho tôi những dự định của bạn.</label>
+                <textarea id="community-tet-plans" rows="3" placeholder="Ví dụ: Đi hội Bài chòi Quy Nhơn, tham quan Bảo tàng Quang Trung, xem Lễ hội Cầu ngư..."></textarea>
+              </div>
+            </div>
+            <div class="qr-actions">
+              <button type="submit" class="btn btn--primary">Gửi chia sẻ</button>
+              <button type="button" class="btn-mini" id="community-prompt-clear-btn">Xóa chia sẻ đã lưu</button>
+            </div>
+            <p id="community-prompt-msg" class="source-note-small" hidden></p>
+          </form>
+          <div id="community-prompt-list" class="community-prompt-list"></div>
         </div>
 
         <div class="survey-box">
@@ -630,7 +660,7 @@
       <div class="closing__cta close--type">
         <div class="section-head">
           <h2 id="close-h">Khám phá bản đồ số Gia Lai Đông</h2>
-          <p>Tra cứu 10 điểm di sản, trải nghiệm 5 mô-đun tương tác và tải mã QR cho hoạt động giáo dục địa phương.</p>
+          <p>Tra cứu 43 điểm di sản, trải nghiệm 5 mô-đun tương tác và tải mã QR cho hoạt động giáo dục địa phương.</p>
         </div>
         <a class="btn btn--primary btn--xl btn--wide" href="#ban-do-so">Khám phá bản đồ số<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
@@ -677,7 +707,7 @@
           <span>&copy; 2026 Dự án KHKT THPT Quốc học Quy Nhơn</span>
           <details class="credits">
             <summary>Nguồn tư liệu: VOV, VTC News, tư liệu sưu tầm dự án và OpenWeatherMap API</summary>
-            <p>Ảnh Nón ngựa Phú Gia (Báo Điện tử VOV); ảnh đoàn rước Lễ hội Cầu ngư (VTC News); ảnh hội Bài chòi, nghệ nhân Bài chòi và đoàn thuyền Cầu ngư (tư liệu sưu tầm trong hồ sơ dự án); đồ họa Tuồng Bình Định và Võ cổ truyền Bình Định (minh họa bổ sung giai đoạn hoàn thiện thực địa); dữ liệu thời tiết trực tuyến (OpenWeatherMap API). Thông tin liên hệ cá nhân được ẩn bảo mật theo quy định đạo đức nghiên cứu.</p>
+            <p>Ảnh Nón ngựa Phú Gia (Báo Điện tử VOV); ảnh đoàn rước Lễ hội Cầu ngư (VTC News); ảnh hội Bài chòi, nghệ nhân Bài chòi và đoàn thuyền Cầu ngư (tư liệu sưu tầm trong hồ sơ dự án); ảnh hóa trang Tuồng/Hát bội (Florent Chaudemanche, Wikimedia Commons, CC BY-SA 4.0) và ảnh biểu diễn Võ cổ truyền Bình Định tại Bảo tàng Quang Trung (Bùi Thụy Đào Nguyên, Wikimedia Commons, CC BY-SA 3.0); dữ liệu thời tiết trực tuyến (OpenWeatherMap API). Thông tin liên hệ cá nhân được ẩn bảo mật theo quy định đạo đức nghiên cứu.</p>
           </details>
         </div>
       </div>
@@ -689,12 +719,12 @@
   </nav>
 
   <script src="js/qrcode.min.js"></script>
-  <script src="js/data.js"></script>
+  <script src="js/data.js?v=20261207"></script>
   <script src="js/gis.js"></script>
   <script src="js/weather.js"></script>
-  <script src="js/map.js"></script>
-  <script src="js/experiences.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/map.js?v=20261207"></script>
+  <script src="js/experiences.js?v=20261207"></script>
+  <script src="js/app.js?v=20261207"></script>
 
   <script type="module" src="assets/system.js"></script>
   <script type="module" src="assets/motion/motion.js"></script>

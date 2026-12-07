@@ -6,6 +6,7 @@
   'use strict';
 
   var SURVEY_KEY = 'gialaidong_heritage_survey_v1';
+  var COMMUNITY_PROMPT_KEY = 'gialaidong_community_prompts_v1';
 
   var HeritageApp = {
     quizIdx: 0,
@@ -349,10 +350,39 @@
         ? ('https://www.google.com/maps/dir/?api=1&destination=' + pt.lat + ',' + pt.lng)
         : ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(h.space.location));
 
+      var baiChoiVideos = (h.id === 'bai-choi' && global.HERITAGE_DATA.baiChoiVideos)
+        ? global.HERITAGE_DATA.baiChoiVideos
+        : [];
+      var activeVidIdx = 0;
+      if (pt && pt.videoId && baiChoiVideos.length) {
+        for (var vi = 0; vi < baiChoiVideos.length; vi++) {
+          if (baiChoiVideos[vi].youtubeId === pt.videoId) { activeVidIdx = vi; break; }
+        }
+      }
+      var activeVid = baiChoiVideos[activeVidIdx] || null;
+      var dossierVideoHtml = '';
+      if (activeVid) {
+        var vidPills = baiChoiVideos.map(function (v, idx) {
+          return '<button type="button" class="video-pill' + (idx === activeVidIdx ? ' is-active' : '') + '" data-dossier-vid="' + idx + '">' + (idx + 1) + '. ' + v.location + '</button>';
+        }).join('');
+        dossierVideoHtml =
+          '    <div class="dossier-video-box">' +
+          '      <div class="dossier-video-head">' +
+          '        <strong>Video tư liệu Bài chòi thực tế</strong>' +
+          '        <a id="dossier-vid-ext" href="' + activeVid.url + '" target="_blank" rel="noopener noreferrer">Mở trên YouTube ↗</a>' +
+          '      </div>' +
+          '      <div class="video-pill-row">' + vidPills + '</div>' +
+          '      <div class="video-embed-frame">' +
+          '        <iframe id="dossier-vid-iframe" src="https://www.youtube.com/embed/' + activeVid.youtubeId + '?rel=0" title="' + activeVid.title + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>' +
+          '      </div>' +
+          '      <p class="video-caption" id="dossier-vid-caption">' + activeVid.title + ' — ' + activeVid.location + '</p>' +
+          '    </div>';
+      }
+
       content.innerHTML =
         '<div class="dossier-scroll-body">' +
         '  <div class="dossier-hero">' +
-        '    <img src="' + h.image + '" alt="' + h.imageAlt + '">' +
+        '    <img src="' + (pt && pt.image ? pt.image : h.image) + '" alt="' + (pt && pt.imageAlt ? pt.imageAlt : h.imageAlt) + '">' +
         '    <div class="dossier-hero-badges">' +
         '      <span class="dossier-hero-pill">' + h.verification.statusText + '</span>' +
         '      <span class="dossier-hero-pill dossier-hero-coord">' + latText + ', ' + lngText + '</span>' +
@@ -419,6 +449,7 @@
         '        <span><strong>Sao chép trích dẫn</strong><small>Dùng cho báo cáo KHKT</small></span>' +
         '      </button>' +
         '    </div>' +
+        dossierVideoHtml +
         '  </div>' +
 
         '  <div class="dossier-card">' +
@@ -484,6 +515,26 @@
         self.scrollToId('trai-nghiem');
         if (global.HeritageExperiences) global.HeritageExperiences.setTab(h.digitalProducts.experienceTab);
       });
+      if (baiChoiVideos.length) {
+        content.querySelectorAll('[data-dossier-vid]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(this.getAttribute('data-dossier-vid'), 10);
+            var v = baiChoiVideos[idx];
+            if (!v) return;
+            content.querySelectorAll('[data-dossier-vid]').forEach(function (b) { b.classList.remove('is-active'); });
+            this.classList.add('is-active');
+            var iframe = document.getElementById('dossier-vid-iframe');
+            var ext = document.getElementById('dossier-vid-ext');
+            var cap = document.getElementById('dossier-vid-caption');
+            if (iframe) {
+              iframe.src = 'https://www.youtube.com/embed/' + v.youtubeId + '?rel=0';
+              iframe.title = v.title;
+            }
+            if (ext) ext.href = v.url;
+            if (cap) cap.textContent = v.title + ' — ' + v.location;
+          });
+        });
+      }
     },
 
     closeHeritageModal: function () {
@@ -667,7 +718,7 @@
           if (global.HeritageMap) global.HeritageMap.resetCustomPoints();
           self.populateQROptions();
           self.openMyMapsModal();
-          self.showToast('Đã khôi phục danh sách 10 điểm di sản gốc.');
+          self.showToast('Đã khôi phục danh sách 43 điểm di sản gốc.');
         });
       }
     },
@@ -768,10 +819,14 @@
 
     /* ---------------- TRUNG TÂM MÃ QR DI SẢN ---------------- */
     getDefaultBaseUrl: function () {
+      var host = global.location.hostname;
+      if (host === 'localhost' || host === '127.0.0.1') {
+        return 'https://helluvaboss4785-collab.github.io/khiet-dan/';
+      }
       if (global.location.protocol === 'http:' || global.location.protocol === 'https:') {
         return global.location.origin + global.location.pathname;
       }
-      return 'https://disan-gialaidong.edu.vn/';
+      return 'https://helluvaboss4785-collab.github.io/khiet-dan/';
     },
 
     setupQRHub: function () {
@@ -1147,6 +1202,241 @@
       }
 
       this.renderSurveyStats();
+      this.setupCommunityPrompts();
+      this.setupHeroSiteQR();
+    },
+
+    setupHeroSiteQR: function () {
+      var canvas = document.getElementById('hero-site-qr');
+      var dlBtn = document.getElementById('hero-site-qr-dl');
+      if (!canvas || !global.HeritageQR) return;
+      var siteUrl = this.getDefaultBaseUrl().split('?')[0].split('#')[0];
+      global.HeritageQR.renderToCanvas(canvas, siteUrl, { size: 88, quiet: 2 });
+      if (dlBtn) {
+        var self = this;
+        dlBtn.addEventListener('click', function () {
+          global.HeritageQR.downloadPNG(siteUrl, 'Bản đồ số Di sản Gia Lai Đông', 'Quét mã để truy cập trang web', 'qr-trang-web-gia-lai-dong.png');
+          self.showToast('Đã tải ảnh mã QR truy cập trang web!');
+        });
+      }
+    },
+
+    loadCommunityPrompts: function () {
+      try {
+        var raw = global.localStorage.getItem(COMMUNITY_PROMPT_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    },
+
+    saveCommunityPrompts: function (items) {
+      try {
+        global.localStorage.setItem(COMMUNITY_PROMPT_KEY, JSON.stringify(items));
+      } catch (e) {}
+    },
+
+    escapeHtml: function (str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    },
+
+    normalizeViText: function (str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/\s+/g, ' ')
+        .trim();
+    },
+
+    aggregateCommunityField: function (list, field) {
+      var map = {};
+      var order = [];
+      var self = this;
+      list.forEach(function (it) {
+        var raw = (it[field] || '').trim();
+        if (!raw) return;
+        raw.split(/[,;\n]+/).forEach(function (part) {
+          var label = part.trim();
+          var key = self.normalizeViText(label);
+          if (!key) return;
+          if (!map[key]) {
+            map[key] = { key: key, label: label, count: 0 };
+            order.push(map[key]);
+          }
+          map[key].count += 1;
+        });
+      });
+      order.sort(function (a, b) {
+        return b.count - a.count;
+      });
+      return order;
+    },
+
+    checkMissingDuplicate: function (val) {
+      var hintEl = document.getElementById('community-missing-hint');
+      if (!hintEl) return;
+      var norm = this.normalizeViText(val);
+      if (norm.length < 3) {
+        hintEl.hidden = true;
+        return;
+      }
+      var self = this;
+      var mapPts = (global.HERITAGE_DATA && global.HERITAGE_DATA.mapPoints) || [];
+      var matchedMap = mapPts.find(function (p) {
+        var pn = self.normalizeViText(p.name + ' ' + p.locality);
+        return pn.indexOf(norm) !== -1 || norm.indexOf(self.normalizeViText(p.name)) !== -1;
+      });
+      if (matchedMap) {
+        hintEl.textContent = 'Gợi ý: "' + matchedMap.name + '" đã có sẵn trên bản đồ GIS.';
+        hintEl.hidden = false;
+        return;
+      }
+      var agg = this.aggregateCommunityField(this.loadCommunityPrompts(), 'missingPlaces');
+      var matchedAgg = agg.find(function (a) {
+        return a.key === norm || a.key.indexOf(norm) !== -1 || norm.indexOf(a.key) !== -1;
+      });
+      if (matchedAgg) {
+        hintEl.textContent = 'Địa điểm "' + matchedAgg.label + '" đã được đề xuất bên dưới (' + matchedAgg.count + ' lượt) — bạn có thể bấm +1 thay vì nhập lại.';
+        hintEl.hidden = false;
+        return;
+      }
+      hintEl.hidden = true;
+    },
+
+    setupCommunityPrompts: function () {
+      var self = this;
+      var form = document.getElementById('community-prompt-form');
+      var clearBtn = document.getElementById('community-prompt-clear-btn');
+      var missingInput = document.getElementById('community-missing-places');
+
+      if (missingInput) {
+        missingInput.addEventListener('input', function () {
+          self.checkMissingDuplicate(this.value);
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var missingEl = document.getElementById('community-missing-places');
+          var tetEl = document.getElementById('community-tet-plans');
+          var missing = (missingEl ? missingEl.value : '').trim();
+          var tet = (tetEl ? tetEl.value : '').trim();
+          var msg = document.getElementById('community-prompt-msg');
+          var hintEl = document.getElementById('community-missing-hint');
+
+          if (!missing && !tet) {
+            if (msg) {
+              msg.textContent = 'Vui lòng nhập ít nhất một nội dung chia sẻ trước khi gửi.';
+              msg.hidden = false;
+            }
+            return;
+          }
+
+          var list = self.loadCommunityPrompts();
+          list.unshift({
+            timestamp: new Date().toISOString(),
+            missingPlaces: missing,
+            tetPlans: tet
+          });
+          self.saveCommunityPrompts(list);
+          form.reset();
+          if (hintEl) hintEl.hidden = true;
+          if (msg) {
+            msg.textContent = 'Cảm ơn bạn đã chia sẻ! Dữ liệu đã được tổng hợp tự động bên dưới.';
+            msg.hidden = false;
+          }
+          self.renderCommunityPrompts();
+        });
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          self.saveCommunityPrompts([]);
+          var msg = document.getElementById('community-prompt-msg');
+          var hintEl = document.getElementById('community-missing-hint');
+          if (msg) msg.hidden = true;
+          if (hintEl) hintEl.hidden = true;
+          self.renderCommunityPrompts();
+        });
+      }
+
+      this.renderCommunityPrompts();
+    },
+
+    renderCommunityPrompts: function () {
+      var listEl = document.getElementById('community-prompt-list');
+      if (!listEl) return;
+      var list = this.loadCommunityPrompts();
+      if (!list.length) {
+        listEl.innerHTML = '';
+        return;
+      }
+      var self = this;
+      var missingAgg = this.aggregateCommunityField(list, 'missingPlaces');
+      var tetAgg = this.aggregateCommunityField(list, 'tetPlans');
+
+      var html = '';
+      if (missingAgg.length) {
+        html +=
+          '<div class="community-agg-section">' +
+          '  <p class="source-note-small"><strong>Tổng hợp địa điểm gợi ý bổ sung (' + missingAgg.length + ' địa điểm, gom nhóm chống trùng):</strong></p>' +
+          '  <div class="community-agg-chips">' +
+          missingAgg
+            .map(function (it) {
+              return (
+                '<span class="community-agg-chip">' +
+                '  <span>' + self.escapeHtml(it.label) + '</span>' +
+                '  <small>' + it.count + ' lượt</small>' +
+                '  <button type="button" class="community-plus-btn" data-plus-field="missingPlaces" data-plus-label="' + self.escapeHtml(it.label) + '" title="Đồng tình đề xuất điểm này">+1</button>' +
+                '</span>'
+              );
+            })
+            .join('') +
+          '  </div>' +
+          '</div>';
+      }
+
+      if (tetAgg.length) {
+        html +=
+          '<div class="community-agg-section">' +
+          '  <p class="source-note-small"><strong>Tổng hợp dự định du xuân Tết này (' + tetAgg.length + ' địa điểm / dự định):</strong></p>' +
+          '  <div class="community-agg-chips">' +
+          tetAgg
+            .map(function (it) {
+              return (
+                '<span class="community-agg-chip">' +
+                '  <span>' + self.escapeHtml(it.label) + '</span>' +
+                '  <small>' + it.count + ' lượt</small>' +
+                '  <button type="button" class="community-plus-btn" data-plus-field="tetPlans" data-plus-label="' + self.escapeHtml(it.label) + '" title="Cùng dự định đến nơi này">+1</button>' +
+                '</span>'
+              );
+            })
+            .join('') +
+          '  </div>' +
+          '</div>';
+      }
+
+      listEl.innerHTML = html;
+
+      listEl.querySelectorAll('[data-plus-field]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var field = this.getAttribute('data-plus-field');
+          var label = this.getAttribute('data-plus-label');
+          var items = self.loadCommunityPrompts();
+          var entry = { timestamp: new Date().toISOString(), missingPlaces: '', tetPlans: '' };
+          entry[field] = label;
+          items.unshift(entry);
+          self.saveCommunityPrompts(items);
+          self.renderCommunityPrompts();
+        });
+      });
     },
 
     renderSurveyStats: function () {

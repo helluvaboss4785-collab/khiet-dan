@@ -790,7 +790,7 @@
         popupNode.className = 'map-popup';
         popupNode.innerHTML =
           '<div class="map-popup-media">' +
-          '<img src="' + h.image + '" alt="' + h.imageAlt + '">' +
+          '<img src="' + (pt.image || h.image) + '" alt="' + (pt.imageAlt || h.imageAlt) + '">' +
           '<span class="map-popup-badge" style="background:' + h.color + '">' + h.shortName + '</span>' +
           '</div>' +
           '<div class="map-popup-body">' +
